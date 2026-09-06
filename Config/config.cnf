@@ -1,0 +1,58 @@
+config
+{
+    // 바인딩 IP
+    bind_ip = "0.0.0.0"
+
+    // 연결할 서버 IP
+    server_ip = "127.0.0.1"
+
+    // 연결할 서버 포트
+    server_port = "6000"
+
+    // IOCP 워커 스레드 생성 수
+    worker_thread_num = 4
+
+    // IOCP 워커 스레드 러닝 수
+    concurrent_thread_num = 4
+
+    // 인코딩 여부
+    encoding = 0
+
+    // 네이글 옵션
+    nagle = 1
+
+    // SO_SNDBUF 0 옵션 
+    sendbuf_zero = 1
+
+    max_sessions = 20000
+}
+
+system
+{
+    print_log_level = 2
+    file_log_level = 3
+}
+
+redis
+{
+    server_ip = "127.0.0.1"
+    server_port = 6379
+}
+
+gameDB
+{
+	host = "127.0.0.1"
+	user = "root"
+	pw = "#PGyKA9XxUi6"
+	db = "mydb"
+	port = 3306
+}
+
+accountDB
+{
+	host = "127.0.0.1"
+	user = "root"
+	pw = "#PGyKA9XxUi6"
+	db = "accountdb"
+	port = 3306
+}

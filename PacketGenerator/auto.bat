@@ -1,0 +1,1 @@
+.\IdlCompiler.exe --config configClient.cnf configServer.cnf

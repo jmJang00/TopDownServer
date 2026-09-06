@@ -1,0 +1,10 @@
+#pragma once
+#include <JNet/NetworkProfile.h>
+
+enum EGameProfile : uint32_t 
+{
+	GAME_PROFILE_DB = NET_PROFILE_USER_BASE,
+	GAME_PROFILE_GAME_CONTENT,
+	GAME_PROFILE_MATCH_CONTENT,
+	GAME_PROFILE_CHAT_CONTENT,
+};

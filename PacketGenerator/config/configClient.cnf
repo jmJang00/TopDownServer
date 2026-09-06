@@ -1,0 +1,30 @@
+global
+{
+    print_log_level = 2
+    file_log_level = 3
+    idl = "./tmpl/packet.xidl"
+    out = "./out/data.json"
+    generate_json = 1
+}
+
+generator
+{
+    verbose = 0
+    target = "client"
+    language = "cs"
+}
+
+file
+{
+    tmpl = "./tmpl/ClientPacketManager.cs.tmpl"
+    json = "./out/data.json"
+    out = "./out"
+}
+
+file
+{
+    tmpl = "./tmpl/GenPackets.cs.tmpl"
+    json = "./out/data.json"
+    out = "./out"
+}
+
