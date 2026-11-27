@@ -143,9 +143,11 @@ void CBullet::Tick(int tick, float dt, CollisionManager* collision)
         Character* collided = (Character*)hit.object->owner;
         if (collided != _owner)
         {
-            collided->TakeDamage(_damage, _owner->GetGamePlayer());
-            collided->AddForce(dir, 10, 0.8f, 5);
-            _game->NotifyCharacterHit(tick, _damage, this, collided);
+            if (collided->TakeDamage(_damage, _owner->GetGamePlayer()))
+            {
+				collided->AddForce(dir, 10, 0.8f, 5);
+				_game->NotifyCharacterHit(tick, _damage, this, collided);
+            }
             _game->GetSpawnMng()->Despawn(tick, this);
 			return;
         }

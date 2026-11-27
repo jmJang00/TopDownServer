@@ -44,6 +44,7 @@ enum class EGameEndReason
 {
 	None,
 	AllEnemyDead,
+	AllPlayerDead,
 	NoPlayer,
 	TimeOver,
 };

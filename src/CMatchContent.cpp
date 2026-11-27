@@ -201,7 +201,10 @@ void CMatchContent::OnUpdateEnd()
 
 void CMatchContent::OnCollectExternal()
 {
-
+    for (auto game : _playingGames)
+    {
+        game->OnCollectExternal();
+    }
 }
 
 void CMatchContent::OnPrintExternal(CMonitorTable* table)
@@ -213,9 +216,14 @@ void CMatchContent::OnPrintExternal(CMonitorTable* table)
     table->PrintColumnStr(1, L"current >");
     table->PrintColumnFormat(1, L"%d", _players.size());
     table->PrintLineFeed();
+    // TODO: 볼 게임을 선택할 수 있는 기능
     if (_playingGames.size() > 0)
     {
         _playingGames[0]->OnPrintExternal(table);
+    }
+    for (auto game : _playingGames)
+    {
+        game->OnCollectExternal();
     }
 }
 

@@ -109,7 +109,7 @@ bool CAppBuilder::LoadSystemConfig(FSystemConfig* systemConfig, const char* name
 {
 	if (name != nullptr)
 	{
-		dbSection->ChangeSectionName(name);
+		systemSection->ChangeSectionName(name);
 	}
 
 	return config.LoadOne(*systemSection, *systemConfig);
@@ -119,7 +119,7 @@ bool CAppBuilder::LoadServerConfig(FServerConfig* serverConfig, const char* name
 {
 	if (name != nullptr)
 	{
-		dbSection->ChangeSectionName(name);
+		serverSection->ChangeSectionName(name);
 	}
 
 	return config.LoadOne(*serverSection, *serverConfig);
@@ -129,7 +129,7 @@ bool CAppBuilder::LoadRedisConfig(FRedisConfig* redisConfig, const char* name)
 {
 	if (name != nullptr)
 	{
-		dbSection->ChangeSectionName(name);
+		redisSection->ChangeSectionName(name);
 	}
 
 	return config.LoadOne(*redisSection, *redisConfig);

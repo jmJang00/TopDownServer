@@ -608,6 +608,7 @@ bool PacketManager::PP_C_ReqDropItem(CPacketView* packet, FSessionId sessionId)
 }
 bool PacketManager::PP_C_MoveStart(CPacketView* packet, FSessionId sessionId)
 {
+	DLOGHA(L"Packet", L"Recv", (unsigned char*)packet->GetBufferPtr(), packet->GetBufferSize());
 
 	int32_t clientTick;
 	*packet >> clientTick;
@@ -633,7 +634,6 @@ bool PacketManager::PP_C_MoveStart(CPacketView* packet, FSessionId sessionId)
 }
 bool PacketManager::PP_C_RotateStart(CPacketView* packet, FSessionId sessionId)
 {
-	DLOGHA(L"Packet", L"Recv", (unsigned char*)packet->GetBufferPtr(), packet->GetBufferSize());
 
 	int32_t clientTick;
 	*packet >> clientTick;

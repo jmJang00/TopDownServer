@@ -577,7 +577,7 @@ message C_ReqDropItem
 
 [direction(client_to_server)]
 [packet(C_MOVE_START)]
-[nolog]
+// [nolog]
 message C_MoveStart {
     int clientTick;
     Vector2 target;
@@ -585,7 +585,7 @@ message C_MoveStart {
 
 [direction(server_to_client)]
 [packet(S_MOVE_START)]
-[nolog]
+// [nolog]
 message S_MoveStart {
     int acceptTick;
     uint id;
@@ -611,6 +611,7 @@ message S_TickSync {
 
 [direction(client_to_server)]
 [packet(C_ROTATE_START)]
+[nolog]
 message C_RotateStart {
     int clientTick;
     float targetAngle;

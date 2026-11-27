@@ -24,7 +24,16 @@ public:
 	void DefineSection() override
 	{
 		DefineSystemSection();
-		DefineServerSection();
+		myServerSection = config.DefineSection<FTopdownServerConfig>("config")
+			->FieldString("server_ip", &FTopdownServerConfig::serverIp, "0.0.0.0")
+			->FieldString("server_port", &FTopdownServerConfig::serverPort, "0")
+			->FieldInt("worker_thread_num", &FTopdownServerConfig::workerThreadNum, 0)
+			->FieldInt("concurrent_thread_num", &FTopdownServerConfig::concurrentThreadNum, 0)
+			->FieldInt("max_sessions", &FTopdownServerConfig::maxSessions, 0)
+			->FieldInt("sendbuf_zero", &FTopdownServerConfig::sendBufZero, 0)
+			->FieldInt("encoding", &FTopdownServerConfig::encoding, 0)
+			->FieldInt("nagle", &FTopdownServerConfig::nagle, 0)
+			->FieldString("dummy_ip", &FTopdownServerConfig::dummyIp, "127.0.0.1");
 		DefineRedisSection();
 		DefineDBSection();
 	}
@@ -36,7 +45,7 @@ public:
 			return false;
 		}
 
-		if (!LoadServerConfig(&serverConfig))
+		if (!config.LoadOne(*myServerSection, serverConfig))
 		{
 			return false;
 		}
@@ -130,9 +139,10 @@ private:
 	CTopDownServer* server;
 	FDBConfig gameDbConfig;
 	FDBConfig accountDbConfig;
-	FServerConfig serverConfig;
+	FTopdownServerConfig serverConfig;
 	FSystemConfig systemConfig;
 	FRedisConfig redisConfig;
+	SectionMeta<FTopdownServerConfig>* myServerSection;
 };
 
 int main(int argc, char* argv[])

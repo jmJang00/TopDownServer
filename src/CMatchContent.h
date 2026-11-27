@@ -37,6 +37,8 @@ public:
 	void OnCollectExternal() override;
 	void OnPrintExternal(CMonitorTable* table) override;
 
+	int GetGameCount() const { return (int)_playingGames.size(); }
+
 private:
 	CGameContent* AllocGame() { return _pool.Alloc(this, _server, 40); }
 	void FreeGame(CGameContent* content) { _pool.Free(content); }

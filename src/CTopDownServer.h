@@ -1,8 +1,14 @@
 #pragma once
+#include <JCore/MyConfigs.h>
 #include <JNet/CAppServer.h>
 #include <JDB/CTlsRedisConnector.h>
 #include <JDB/CTlsDBConnector.h>
 #include <JDB/CDBAgent.h>
+
+struct FTopdownServerConfig : public FServerConfig
+{
+	std::string dummyIp;
+};
 
 class CGameContent;
 class CChatContent;
@@ -14,12 +20,13 @@ class CContent;
 class Proxy;
 class CMatchContent;
 class Player;
+class CMonitorInfo;
 
 class CTopDownServer : public CAppServer
 {
 public:
 	CTopDownServer(
-		FServerConfig& config, 
+		FTopdownServerConfig& config, 
 		FDBConfig& accountDBConfig, 
 		FDBConfig& gameDBConfig, 
 		FRedisConfig& redisConfig);
@@ -45,18 +52,21 @@ public:
 	CChatContent* ChatContent() { return _chatContent; }
 	CTlsDBConnector* AccountDB() { return _accountDb; }
 	CDBAgent* GameDB() { return _gameDb; }
+	const std::wstring DummyIP() { return _dummyIp; }
 
 private: 
 	long _testAccountNo;
+	std::wstring _dummyIp;
 	std::vector<CContent*> _contents;
 	PacketManager* _packetMng;
 	CChatContent* _chatContent;
 	CMatchContent* _matchContent;
 	CHeartBeatContent* _heartBeatContent;
+	CMonitorInfo* _monitorInfo;
 	Proxy* _proxy;
 	AccountManager* _gameAccountMng;
 	AccountManager* _chatAccountMng;
-	FServerConfig _config;
+	FTopdownServerConfig _config;
 	CTlsRedisConnector* _redis;
 	CTlsDBConnector* _accountDb;
 	CDBAgent* _gameDb;

@@ -120,14 +120,14 @@ void Character::Initialize(
         _player->character = this;
     }
 
+	_hp = 150;
+	_maxHp = 150;
+
     if (_type == EEntityType::Player)
     {
-		_hp = 150;
-		_maxHp = 150;
-
 		if (weapon == WeaponType::Rifle)
 		{
-			_weaponDamage = 10;
+			_weaponDamage = 30;
 			_maxRange = 160;
 			_bulletSpeed = 32;
 			_fireDelayTick = _scheduler->TimeToTick(0.3f);
@@ -141,21 +141,18 @@ void Character::Initialize(
     }
 	else // EEntityType::Enemy
     {
-		_hp = 100;
-		_maxHp = 100;
-
 		if (weapon == WeaponType::Rifle)
 		{
-			_weaponDamage = 5;
+			_weaponDamage = 10;
 			_maxRange = 160;
 			_bulletSpeed = 32;
-			_fireDelayTick = _scheduler->TimeToTick(1.0f);
+			_fireDelayTick = _scheduler->TimeToTick(2.0f);
 		}
 		else if (weapon == WeaponType::Laser)
 		{
-			_weaponDamage = 10;
+			_weaponDamage = 5;
 			_maxRange = 24;
-			_fireDelayTick = _scheduler->TimeToTick(1.0f);
+			_fireDelayTick = _scheduler->TimeToTick(2.0f);
 		}
 	}
 
@@ -451,10 +448,12 @@ bool Character::AddHitscanHitInput(int currentTick, int clientTick, Character* t
 
 	if (collided)
 	{
-		targetCharacter->TakeDamage(_weaponDamage, _player);
-		S_HitscanHitArgs hitscanHit(currentTick, _weaponDamage, _id, targetCharacter->_id);
-		_sector->ClearAndGetSessionsAround(targetCharacter, true);
-		_sector->SendPacket(hitscanHit);
+        if (targetCharacter->TakeDamage(_weaponDamage, _player))
+        {
+			S_HitscanHitArgs hitscanHit(currentTick, _weaponDamage, _id, targetCharacter->_id);
+			_sector->ClearAndGetSessionsAround(targetCharacter, true);
+			_sector->SendPacket(hitscanHit);
+        }
 	}
 
     return true;
@@ -497,17 +496,17 @@ bool Character::AddProjectileInput(int currentTick, int clientTick)
     return false;
 }
 
-void Character::TakeDamage(int damage, CGamePlayer* player)
+bool Character::TakeDamage(int damage, CGamePlayer* player)
 {
     if (_hp == 0)
     {
-        return;
+        return false;
     }
 
     if (_shields > 0)
     {
         _shields--;
-        return;
+        return false;
     }
 
     if (_hp > damage)
@@ -529,6 +528,8 @@ void Character::TakeDamage(int damage, CGamePlayer* player)
     {
         OnKill(_scheduler->GetCurrentTick(), player);
     }
+
+    return true;
 }
 
 int Character::Reload(int tick)
@@ -597,7 +598,7 @@ void Character::UseItem(int tick, const FItemData* item, int quantity)
     {
         //_hp += 30;
         //_hp = std::min(_maxHp, _hp);
-        _shields++;
+        _shields += 5;
         break;
     }
     case EItemType::AmmoH:
@@ -1008,10 +1009,13 @@ void Character::AIAttackInput(int tick, Character* ch, float threshold)
 			RaycastHit hit;
 			bool collided = _game->GetCollisionMng()->Raycast(
 				spawnPos, dir, _maxRange, targetType, _hitRadius, hit);
-			if (collided && hit.object)
+			if (collided)
 			{
 				AddHitscanInput(tick, tick, spawnPos, hit.position);
-				AddHitscanHitInput(tick, tick, (Character*)hit.object->owner);
+                if (hit.object)
+                {
+					AddHitscanHitInput(tick, tick, (Character*)hit.object->owner);
+                }
 			}
             else
             {

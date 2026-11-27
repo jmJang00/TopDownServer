@@ -2,7 +2,7 @@
 #include <JCore/JWindows.h>
 #include <JCore/SLog.h>
 
-//#define DEBUG_STATE_MACHINE
+#define DEBUG_STATE_MACHINE
 
 template<typename... Args>
 static constexpr unsigned int MakeStateMask(Args... states)

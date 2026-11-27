@@ -7,7 +7,7 @@ config
     server_ip = "127.0.0.1"
 
     // 연결할 서버 포트
-    server_port = "6000"
+    server_port = "7000"
 
     // IOCP 워커 스레드 생성 수
     worker_thread_num = 4
@@ -25,6 +25,8 @@ config
     sendbuf_zero = 1
 
     max_sessions = 20000
+
+    dummy_ip = "127.0.0.1"
 }
 
 system

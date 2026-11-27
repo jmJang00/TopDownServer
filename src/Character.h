@@ -84,7 +84,7 @@ public:
 
     // ÄÁÅÙÃ÷ ÇÔ¼ö
     int GetDamage();
-    void TakeDamage(int damage, CGamePlayer* player);
+    bool TakeDamage(int damage, CGamePlayer* player);
     int Reload(int tick);
     bool PickUpItem(int tick, const FItemData* item, int quantity);
     void UseItem(int tick, FItemInfo info);

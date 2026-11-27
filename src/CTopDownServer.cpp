@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <JCore/CBucketPool.h>
 #include <JCore/StringUtility.h>
 #include <JNet/CPacket.h>
 #include <JNet/CContentManager.h>
@@ -11,16 +12,16 @@
 #include "CHeartBeatContent.h"
 #include "Proxy.h"
 #include "PacketManager.h"
-#include "PH_GameContent.h"
 #include "CMatchContent.h"
+#include "MonitorInfo.h"
 
 CTopDownServer::CTopDownServer(
-	FServerConfig& config, 
+	FTopdownServerConfig& config, 
 	FDBConfig& accountDBConfig, 
 	FDBConfig& gameDBConfig,
 	FRedisConfig& redisConfig)
 	: CAppServer(config.concurrentThreadNum,
-		config.workerThreadNum, 2, config.maxSessions)
+		config.workerThreadNum, 3, config.maxSessions)
 	, _gameAccountMng(nullptr)
 	, _heartBeatContent(nullptr)
 	, _chatContent(nullptr)
@@ -28,16 +29,21 @@ CTopDownServer::CTopDownServer(
 	_proxy = new Proxy(this);
 
 	_config = config;
+	_dummyIp = StringUtil::StringToWString(config.dummyIp);
 
 	_gameAccountMng = new AccountManager(EPlayerType::Game, this, 5);
 	_chatAccountMng = new AccountManager(EPlayerType::Chat, this, 5);
 
+	_chatContent = new CChatContent(this, 50);
+	_contents.push_back(_chatContent);
 	_matchContent = new CMatchContent(this, _proxy, 200);
 	_contents.push_back(_matchContent);
 	_testAccountNo = 0;
 
 	_accountDb = new CTlsDBConnector(accountDBConfig);
 	_gameDb = new CDBAgent(gameDBConfig);
+
+	_monitorInfo = new CMonitorInfo();
 
 	_redis = new CTlsRedisConnector(redisConfig);
 
@@ -107,10 +113,10 @@ CTopDownServer::CTopDownServer(
 		int C_AccountInfoDebug(FSessionId sessionId, int64_t accountId) override
 		{
 			bool result = false;
-			_server->KeepAlive(sessionId, [&result](CSession* session)
+			_server->KeepAlive(sessionId, [&result, this](CSession* session)
 			{
 				FSessionAddress* address = session->_address;
-				if (std::wstring_view(address->ip) == L"127.0.0.1")
+				if (std::wstring_view(address->ip) == _server->DummyIP())
 				{
 					result = true;
 				}
@@ -180,8 +186,6 @@ CTopDownServer::CTopDownServer(
 
 	_packetMng = new PacketManager();
 	_packetMng->Attach(new PH_TopDownServer(this, _redis));
-	_chatContent = new CChatContent(this, 50);
-	_contents.push_back(_chatContent);
 	//_heartBeatContent = new CHeartBeatContent(this);
 
 	class CNetWorkerObserver : public IWorkerObserver
@@ -213,7 +217,7 @@ CTopDownServer::CTopDownServer(
 		{
 			uint64_t now = GetTickCount64();
 
-			if (now - _lastFlushTime >= 60000)
+			if (now - _lastFlushTime >= 300'000)
 			{
 				_lastFlushTime = now;
 				CProfiler::Flush();
@@ -237,6 +241,7 @@ CTopDownServer::~CTopDownServer()
 	delete _matchContent;
 	delete _gameDb;
 	delete _accountDb;
+	delete _monitorInfo;
 	//delete _heartBeatContent;
 }
 
@@ -257,6 +262,16 @@ bool CTopDownServer::Start()
 
 		ContentMng()->Register(_matchContent);
 		ContentMng()->Register(_chatContent);
+		wchar_t buffer[256];
+		wchar_t* bufferPtr = buffer;
+		size_t size = 256;
+		for (int i = 0; i < (int)EMonitorType::Count; i++)
+		{
+			_monitorInfo->Add((EMonitorType)i);
+			APPEND_FORMAT(bufferPtr, size, L"%s / ", gMonitorTypeName[i]);
+		}
+
+		SLOGA(L"MonitorLog", L"%s", buffer);
 		//ContentMng()->Register(_heartBeatContent);
 
 		return true;
@@ -331,9 +346,42 @@ void CTopDownServer::OnCollectExternal(MetricsCollector& collector)
 		return;
 
 	CNetServer::OnCollectExternal(collector);
+
+	_monitorInfo->Update(EMonitorType::KCpuUsage, collector.CPUTime.ProcessKernel());
+	_monitorInfo->Update(EMonitorType::UCpuUsage, collector.CPUTime.ProcessUser());
+	_monitorInfo->Update(EMonitorType::WorkingSet, collector.workingSetBytes / 1'000'000);
+	_monitorInfo->Update(EMonitorType::PrivateBytes, collector.privateBytes / 1'000'000);
+
+	_monitorInfo->Update(EMonitorType::SessionCount, _serverMetrics->sessionCnt);
+	_monitorInfo->Update(EMonitorType::RoomCount, _matchContent->GetGameCount());
+	_monitorInfo->Update(EMonitorType::RecvTps, _serverMetrics->recvMessageTPS);
+	_monitorInfo->Update(EMonitorType::SendTps, _serverMetrics->sendMessageTPS);
+	_monitorInfo->Update(EMonitorType::SendBytesPerSec, _serverMetrics->sendBytes / 1'000);
+	_monitorInfo->Update(EMonitorType::RecvBytesPerSec, _serverMetrics->recvBytes / 1'000);
+	_monitorInfo->Update(EMonitorType::AcceptCount, _serverMetrics->acceptTPS);
+	_monitorInfo->Update(EMonitorType::DisconnectCount, _serverMetrics->disconnectCnt);
+	int32 recordTime = (int32)collector.recordTime;
+
+	int32 packetPool = CPacketBuffer::GetAllocCount() - CPacketBuffer::GetPoolCount();
+
 	for (int i = 0; i < _contents.size(); i++)
 	{
 		_contents[i]->OnCollectExternal();
+	}
+
+	wchar_t buffer[512];
+	wchar_t* bufferPtr = buffer;
+	size_t bufferSize = 512;
+
+	if (collector.counter % 300 == 0)
+	{
+		FMonitorRecord record;
+		for (int i = 0; i < (int)EMonitorType::Count; i++)
+		{
+			_monitorInfo->Extract((EMonitorType)i, record);
+			APPEND_FORMAT(bufferPtr, bufferSize, L"%d:%.2f:%d / ", record._min, record._avg, record._max);
+		}
+		SLOGA(L"MonitorLog", L"%s", buffer);
 	}
 }
 

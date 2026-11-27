@@ -10,19 +10,19 @@ class DummyClient;
 
 struct MessageArgs
 {
-	MessageArgs(PacketType protocol_)
+	MessageArgs({{ packet_id_enum }} protocol_)
         : protocol(protocol_)
     {
     }
 
-	PacketType protocol;
+	{{ packet_id_enum }} protocol;
 };
 
 {% for message in messages %}
 {% if can_send(message.direction) %}
 struct {{ message.name }}Args : public MessageArgs
 {
-	{{ message.name }}Args({% for field in message.fields %}{{ arg_type(field.type) }} {{ field.name }}_, {% endfor %} PacketType protocol_ = PacketType::{{ message.packet_enum }})
+	{{ message.name }}Args({% for field in message.fields %}{{ arg_type(field.type) }} {{ field.name }}_, {% endfor %}{{ packet_id_enum }} protocol_ = {{ packet_id_enum }}::{{ message.packet_enum }})
 		: MessageArgs(protocol_)
 		{% for field in message.fields %}
 		, {{ field.name }}({{ field.name }}_)

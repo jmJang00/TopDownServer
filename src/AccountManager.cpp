@@ -74,7 +74,7 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 {
 	if (player->IsLoggedIn())
 	{
-		DLOGA(AppLog::Content, L"Player already is logged in");
+		SLOGA(AppLog::Content, L"Player already is logged in");
 		return false;
 	}
 
@@ -102,7 +102,7 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 		// 따라서 originPlayer에 대한 Release는 수행하지 않는다.
 		if (!originPlayer->AddRef())
 		{
-			DLOGA(AppLog::Content, L"Retry Login, accountNo:%d playerSessionID:%016llX", 
+			SLOGA(AppLog::Content, L"Retry Login, accountNo:%d playerSessionID:%016llX", 
 				accountNo_, player->sessionId.total);
 			// 이미 제거된 경우로 어카운트 맵에서 제거되어 해제된 경우로 다시 시도
 			return AddLoginPlayer(player, accountNo_);
@@ -111,7 +111,7 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 		originPlayer->ReconnectLock();
 		if (originPlayer->accountNo != accountNo_)
 		{
-			DLOGA(AppLog::Content, L"Retry Login, accountNo:%d originPlayerAccountNo:%d", 
+			SLOGA(AppLog::Content, L"Retry Login, accountNo:%d originPlayerAccountNo:%d", 
 				accountNo_, originPlayer->accountNo);
 			originPlayer->ReconnectUnlock();
 			originPlayer->Release();
@@ -168,7 +168,7 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 		// 항상 마지막으로 로그인 인증을 받은 세션이 승계 권한을 가진다
 		if (pendingSessionId != CSession::INVALID_SESSION_ID)
 		{
-			DLOGA(AppLog::Content, L"Disconnect By Another Relogin, accountNo:%d pendingSessionID:%016llX", 
+			SLOGA(AppLog::Content, L"Disconnect By Another Relogin, accountNo:%d pendingSessionID:%016llX", 
 				accountNo_, pendingSessionId.total);
 			_server->Disconnect(pendingSessionId);
 		}
@@ -193,7 +193,7 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 			// OnRelease에서 id가 다르기 때문에 내가 카운트를 내려줄 수 없음
 			// 그래서 여기서 내려야 함
 			originPlayer->Release();
-			DLOGA(AppLog::Content, L"Disconnect By Relogin, accountNo:%d originSessionID:%016llX sessionID:%016llX", 
+			SLOGA(AppLog::Content, L"Disconnect By Relogin, accountNo:%d originSessionID:%016llX sessionID:%016llX", 
 				accountNo_, originPlayer->sessionId.total, player->sessionId.total);
 			_server->Disconnect(originSessionId);
 		}

@@ -49,12 +49,12 @@ void CChatContent::OnLeave(FSessionId sessionId, void*& userData)
 
 void CChatContent::OnUpdateBegin()
 {
-	SMPL_PRO_BEGIN(GAME_PROFILE_CHAT_CONTENT);
+	// SMPL_PRO_BEGIN(GAME_PROFILE_CHAT_CONTENT);
 }
 
 void CChatContent::OnUpdateEnd()
 {
-	SMPL_PRO_END(GAME_PROFILE_CHAT_CONTENT);
+	// SMPL_PRO_END(GAME_PROFILE_CHAT_CONTENT);
 }
 
 void CChatContent::OnCollectExternal()

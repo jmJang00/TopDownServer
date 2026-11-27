@@ -36,7 +36,10 @@ CGameContent::CGameContent(CMatchContent* match, CTopDownServer* server, int fra
 	_proxy = server->GetProxy();
 	_collision = new CollisionManager();
 	_grid = new GridMap();
-	_grid->Load("Data/GridMap.bytes");
+	if (!_grid->Load("Data/GridMap.bytes"))
+	{
+		ELOGA(L"Content", L"Load GridMap Failed!!!");
+	}
 	_collision->Initialize(_grid);
 	_entity = new CEntityManager(this);
 	_sector = new CSectorManager(_proxy, _server, _entity);
@@ -225,12 +228,12 @@ void CGameContent::BeginGame(int tick)
 
 	_spawn->InitializeGame();
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < 5; i++)
 	{
 		_spawn->SpawnEnemy(tick, _spawn->GetRandomWayPoint(), WeaponType::Rifle);
 	}
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < 5; i++)
 	{
 		_spawn->SpawnEnemy(tick, _spawn->GetRandomWayPoint(), WeaponType::Laser);
 	}
@@ -252,6 +255,7 @@ void CGameContent::EndGame()
 	for (auto player : _playersBySessionId)
 	{
 		CGamePlayer* gamePlayer = player.second;
+		gamePlayer->exp += 20;
 		if (_endReason == EGameEndReason::AllEnemyDead && gamePlayer->rank == 0)
 		{
 			gamePlayer->isWinner = true;
@@ -373,6 +377,12 @@ bool CGameContent::CheckGameEnd()
 	if (_state == RoomState::Playing && _entity->GetEntityCount(EEntityType::Enemy) == 0)
 	{
 		_endReason = EGameEndReason::AllEnemyDead;
+		return true;
+	}
+
+	if (_state == RoomState::Playing && _entity->GetEntityCount(EEntityType::Player) == 0)
+	{
+		_endReason = EGameEndReason::AllPlayerDead;
 		return true;
 	}
 
@@ -563,11 +573,13 @@ void CGameContent::OnLeave(FSessionId sessionId, void*& userData)
 void CGameContent::OnUpdateBegin()
 {
 	SMPL_PRO_BEGIN(GAME_PROFILE_GAME_CONTENT);
+	PRO_BEGIN(L"GameContent");
 }
 
 void CGameContent::OnUpdateEnd()
 {
 	SMPL_PRO_END(GAME_PROFILE_GAME_CONTENT);
+	PRO_END(L"GameContent");
 }
 
 void CGameContent::RegisterPlayerInfo(Player* player)

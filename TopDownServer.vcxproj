@@ -190,6 +190,7 @@
     <ClInclude Include="src\Heap.h" />
     <ClInclude Include="src\ItemType.h" />
     <ClInclude Include="src\MathUtil.h" />
+    <ClInclude Include="src\MonitorInfo.h" />
     <ClInclude Include="src\NewOverloading.h" />
     <ClInclude Include="src\pch.h" />
     <ClInclude Include="src\CGameContent.h" />

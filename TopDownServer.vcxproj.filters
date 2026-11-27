@@ -251,5 +251,8 @@
     <ClInclude Include="src\CWeightedRandom.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\MonitorInfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

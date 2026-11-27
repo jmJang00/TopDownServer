@@ -3908,6 +3908,14 @@ bool Proxy::S_MoveStart(FSessionId sessionId, int32_t acceptTick, uint32_t id, c
 
 	_server->SendPacket(sessionId, packet->GetPacketBuffer());
 
+	if (packet->Encoding())
+	{
+		DLOGHA(L"Packet", L"Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeaderEx) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeaderEx) - sizeof(PacketType));
+	}
+	else
+	{
+		DLOGHA(L"Packet", L"Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeader) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
 
 	CPacket::Free(packet);
 
@@ -3937,6 +3945,14 @@ bool Proxy::S_MoveStart(FSessionId* sessionIds, size_t cnt, int32_t acceptTick, 
 		_server->SendPacket(sessionIds[i], packet->GetPacketBuffer());
 	}
 
+	if (packet->Encoding())
+	{
+		DLOGHA(L"Packet", L"Multi Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeaderEx) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
+	else
+	{
+		DLOGHA(L"Packet", L"Multi Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeader) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
 
 	CPacket::Free(packet);
 
@@ -3963,6 +3979,14 @@ bool Proxy::S_MoveStart(FSessionId sessionId, const S_MoveStartArgs* args)
 
 	_server->SendPacket(sessionId, packet->GetPacketBuffer());
 
+	if (packet->Encoding())
+	{
+		DLOGHA(L"Packet", L"Multi Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeaderEx) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
+	else
+	{
+		DLOGHA(L"Packet", L"Multi Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeader) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
 
 	CPacket::Free(packet);
 
@@ -3992,6 +4016,14 @@ bool Proxy::S_MoveStart(FSessionId* sessionIds, size_t cnt, const S_MoveStartArg
 		_server->SendPacket(sessionIds[i], packet->GetPacketBuffer());
 	}
 
+	if (packet->Encoding())
+	{
+		DLOGHA(L"Packet", L"Multi Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeaderEx) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
+	else
+	{
+		DLOGHA(L"Packet", L"Multi Send", (unsigned char*)packet->GetBufferPtr() + sizeof(FHeader) + sizeof(PacketType), packet->GetBufferSize() - sizeof(FHeader) - sizeof(PacketType));
+	}
 
 	CPacket::Free(packet);
 

@@ -109,7 +109,7 @@ void CSpawnManager::InitializeGame()
 	for (const auto& point : _gridMap->GetChestSpawns())
 	{
 		int tick = _scheduler->GetCurrentTick();
-		CChest* chest = SpawnChest(tick, Vector2{ 104, 110 }, 10);
+		CChest* chest = SpawnChest(tick, point, 10);
 		_chests.push_back(chest);
 	}
 }
@@ -202,7 +202,7 @@ Character* CSpawnManager::SpawnEnemy(int tick, Vector2 spawnPoint, WeaponType ty
 			_game->GetSpawnMng(), _game->GetProxy(), _gridMap, _game->GetPathFinder());
 		ch->_setup = true;
 	}
-	//ch->ActivateBrain(tick);
+	ch->ActivateBrain(tick);
 	ch->Initialize(spawnPoint, nullptr, type);
 	Spawn(tick, ch, spawnPoint);
 	return ch;
@@ -286,6 +286,7 @@ CEntity* CSpawnManager::Spawn(int tick, CEntity* entity, Vector2 pos)
 
 void CSpawnManager::Despawn(int tick, CEntity* entity)
 {
+	// 2번 삭제 방지
 	if (entity->_pendingDestroy)
 		return;
 
@@ -306,6 +307,7 @@ void CSpawnManager::Despawn(int tick, CEntity* entity)
 		{
 		case EEntityType::Player:
 		{
+			DLOGA(L"Content", L"Despawn Player %u", entity->_id);
 			_characterPool->Free((Character*)entity);
 			break;
 		}
