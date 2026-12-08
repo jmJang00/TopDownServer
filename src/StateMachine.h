@@ -28,11 +28,11 @@ private:
 #endif
 
 public:
-    // »ı¼ºÀÚ¿¡¼­ ÃÊ±â »óÅÂ¸¦ °­Á¦ÇÕ´Ï´Ù.
+    // ìƒì„±ìì—ì„œ ì´ˆê¸° ìƒíƒœë¥¼ ê°•ì œí•©ë‹ˆë‹¤.
     StateMachine(StateEnum initialState) : _state(initialState) {}
     ~StateMachine() = default;
 
-    // º¹»ç ¹× ÀÌµ¿ Á¦ÇÑ (¸ÖÆ¼½º·¹µå ÄÄÆ÷³ÍÆ®ÀÇ ¾ÈÀü¼ºÀ» À§ÇØ)
+    // ë³µì‚¬ ë° ì´ë™ ì œí•œ (ë©€í‹°ìŠ¤ë ˆë“œ ì»´í¬ë„ŒíŠ¸ì˜ ì•ˆì „ì„±ì„ ìœ„í•´)
     StateMachine(const StateMachine&) = delete;
     StateMachine& operator=(const StateMachine&) = delete;
 
@@ -64,7 +64,7 @@ public:
 #endif
 	}
 
-	// CAS ±â¹İ ¿øÀÚÀû ÀüÀÌ ÇÔ¼ö (¼º°ø ½Ã true, ½ÇÆĞ ½Ã false)
+	// CAS ê¸°ë°˜ ì›ìì  ì „ì´ í•¨ìˆ˜ (ì„±ê³µ ì‹œ true, ì‹¤íŒ¨ ì‹œ false)
 	bool Transit(unsigned int expectedMask, StateEnum next, StateEnum& prev)
 	{
 		while (true)
@@ -73,7 +73,7 @@ public:
 
 			if ((expectedMask & StateMask(cur)) == 0)
 			{
-				return false; // Çã¿ëµÇÁö ¾ÊÀº ÀüÀÌ »óÅÂÀÎ °æ¿ì ½ÇÆĞ ¸®ÅÏ
+				return false; // í—ˆìš©ë˜ì§€ ì•Šì€ ì „ì´ ìƒíƒœì¸ ê²½ìš° ì‹¤íŒ¨ ë¦¬í„´
 			}
 
 			prev = (StateEnum)InterlockedCompareExchange(

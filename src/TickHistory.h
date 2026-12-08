@@ -58,7 +58,7 @@ public:
 
         outInput = slot.input;
 
-        // ¾ø¾îµµ µÊ Æ½ Ã¼Å©°¡ ÀÖ±â ¶§¹®¿¡
+        // ì—†ì–´ë„ ë¨ í‹± ì²´í¬ê°€ ìˆê¸° ë•Œë¬¸ì—
         // slot.hasInput = false;
 
         return true;

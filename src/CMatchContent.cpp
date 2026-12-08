@@ -83,8 +83,8 @@ CMatchContent::CMatchContent(CTopDownServer* server, Proxy* proxy, int frameMs)
 	_packetMng->Attach(new PH_MatchContent(this, _server));
     _currentTick = 0;
 
-    // ¹Ì¸® ²À È®º¸ÇØ¾ß ÇÔ
-    // ÀçÇÒ´çÀÌ ÀÏ¾î³ª¼­ Æ÷ÀÎÅÍ¸¦ ÀÒ¾î¹ö¸± ¼ö ÀÖÀ½
+    // ë¯¸ë¦¬ ê¼­ í™•ë³´í•´ì•¼ í•¨
+    // ì¬í• ë‹¹ì´ ì¼ì–´ë‚˜ì„œ í¬ì¸í„°ë¥¼ ìƒì–´ë²„ë¦´ ìˆ˜ ìˆìŒ
     _playingGames.reserve(1000);
 }
 
@@ -216,7 +216,7 @@ void CMatchContent::OnPrintExternal(CMonitorTable* table)
     table->PrintColumnStr(1, L"current >");
     table->PrintColumnFormat(1, L"%d", _players.size());
     table->PrintLineFeed();
-    // TODO: º¼ °ÔÀÓÀ» ¼±ÅÃÇÒ ¼ö ÀÖ´Â ±â´É
+    // TODO: ë³¼ ê²Œì„ì„ ì„ íƒí•  ìˆ˜ ìˆëŠ” ê¸°ëŠ¥
     if (_playingGames.size() > 0)
     {
         _playingGames[0]->OnPrintExternal(table);
@@ -232,7 +232,7 @@ void CMatchContent::RejoinGame(std::vector<Player*>& players)
     if (_reservedPlayers.size() == 0)
         return;
 
-    // ¹ØÀÇ break ¹® ¶§¹®¿¡ ¼ø¼­¸¦ ¹Ù²Ù¸é ¾È µÊ
+    // ë°‘ì˜ break ë¬¸ ë•Œë¬¸ì— ìˆœì„œë¥¼ ë°”ê¾¸ë©´ ì•ˆ ë¨
 	for (Player* player : _reservedPlayers)
 	{
 		for (int i = 0; i < _playingGames.size(); i++)
@@ -268,9 +268,9 @@ void CMatchContent::RejoinGame(std::vector<Player*>& players)
                     TRANSIT_STATE(player, matchState, prev, EMatchState::MATCH_CANCELED, 
                     EMatchState::REJOINING_MATCH_PENDING))
                 {
-					// ÀÌÀü ÄÁÅÙÃ÷ ±â¾ïÀ» Áö¿î´Ù
+					// ì´ì „ ì»¨í…ì¸  ê¸°ì–µì„ ì§€ìš´ë‹¤
 					player->SetContent(FContentHandle::NONE);
-					// ·Îºñ·Î µ¹·Áº¸³½´Ù
+					// ë¡œë¹„ë¡œ ëŒë ¤ë³´ë‚¸ë‹¤
 					if (!_server->ContentMng()->MoveTo(player->GetSessionId(), FContentHandle::NONE))
 					{
 						ELOGA(AppLog::Content, L"Failed to move the player to lobby.");
@@ -394,7 +394,7 @@ void CMatchContent::StartGame(CGameContent* game, std::vector<MatchRequest>& pla
     for (auto& request : players)
     {
         Player* player = _server->GameAccountMng()->FindByAccountNo(request.player->accountNo);
-        // ÇÚµéÀ» µî·ÏÇÑ µÚ¿¡ ÁöÁ¤ÇØÁà¾ß Invalid°¡ ¾È ³ª¿È
+        // í•¸ë“¤ì„ ë“±ë¡í•œ ë’¤ì— ì§€ì •í•´ì¤˜ì•¼ Invalidê°€ ì•ˆ ë‚˜ì˜´
 		player->SetContent(game->GetHandle());
 
 		if (!_server->ContentMng()->MoveTo(player->GetSessionId(), game->GetHandle()))
@@ -404,7 +404,7 @@ void CMatchContent::StartGame(CGameContent* game, std::vector<MatchRequest>& pla
 		}
     }
 
-    // ÀÌ ÈÄ¿¡ ¹Ù·Î ¶Ç ¸ÅÄª ÈÄº¸¸¦ Àâ±â ¶§¹®¿¡ ¿©±â¼­ Á¦°ÅÇØÁà¾ß ¶È°°Àº °ÔÀÓÀ» »ı¼ºÇÏÁö ¾ÊÀ½
+    // ì´ í›„ì— ë°”ë¡œ ë˜ ë§¤ì¹­ í›„ë³´ë¥¼ ì¡ê¸° ë•Œë¬¸ì— ì—¬ê¸°ì„œ ì œê±°í•´ì¤˜ì•¼ ë˜‘ê°™ì€ ê²Œì„ì„ ìƒì„±í•˜ì§€ ì•ŠìŒ
     for (const auto& iter : players)
     {
         Cancel(iter.player);

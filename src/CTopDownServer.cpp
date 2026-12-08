@@ -175,7 +175,7 @@ CTopDownServer::CTopDownServer(
 
 		int C_ReturnToLobby(FSessionId id) override
 		{
-			// ¿äÃ»ÀÌ ´Ê°Ô µµ´ÞÇÒ ¼ö ÀÖÀ½
+			// ìš”ì²­ì´ ëŠ¦ê²Œ ë„ë‹¬í•  ìˆ˜ ìžˆìŒ
 			return PH_SUCCESS;
 		}
 
@@ -324,7 +324,7 @@ void CTopDownServer::OnRecv(FSessionId sessionId, CPacketView* packet)
 	if (!_packetMng->PacketProc((PacketType)type, packet, sessionId))
 	{
 		DLOGA(AppLog::Content, L"Server Invalid packet type %d", type);
-		// Á¤ÀÇµÇÁö ¾ÊÀº ÆÐÅ¶ÀÌ¶ó°í ²÷Áö´Â ¾Ê±â
+		// ì •ì˜ë˜ì§€ ì•Šì€ íŒ¨í‚·ì´ë¼ê³  ëŠì§€ëŠ” ì•Šê¸°
 		if (_packetMng->GetLastError() != PH_NOT_DEFINED)
 		{
 			Disconnect(sessionId);

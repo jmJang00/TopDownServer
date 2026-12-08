@@ -23,7 +23,7 @@ PH_GameContent::PH_GameContent(CGameContent* content, CTopDownServer* server, CS
 
 int PH_GameContent::C_MatchStart(FSessionId sessionId)
 {
-	// ÀçÁ¢¼Ó Áß¿¡ °¡²û ¿Ã ¶§°¡ ÀÖ´Ù
+	// ì¬ì ‘ì† ì¤‘ì— ê°€ë” ì˜¬ ë•Œê°€ ìˆë‹¤
 	return PH_SUCCESS;
 }
 
@@ -142,7 +142,7 @@ int PH_GameContent::C_SceneReady(FSessionId sessionId)
 	if (player == nullptr)
 		return PH_SUCCESS;
 
-	// ÀÌ ÀÌÈÄ·Î ÄÁÅÙÃ÷·ÎºÎÅÍ ¿À´Â ÆĞÅ¶À» ¹ŞÀ» ¼ö ÀÖ´Ù
+	// ì´ ì´í›„ë¡œ ì»¨í…ì¸ ë¡œë¶€í„° ì˜¤ëŠ” íŒ¨í‚·ì„ ë°›ì„ ìˆ˜ ìˆë‹¤
 	player->connected = true;
 
 	if (_content->_state == RoomState::WaitingPlayers ||
@@ -152,7 +152,7 @@ int PH_GameContent::C_SceneReady(FSessionId sessionId)
 	}
 	else if (_content->_state == RoomState::Playing)
 	{
-		// µé¾î°¬´Ù°¡ ³ª¿Â °æ¿ì, ´Ù½Ã ·ÎµùÀ» ÇÏ´Â °úÁ¤¿¡¼­ SceneReady¸¦ º¸³»±â ¶§¹®¿¡
+		// ë“¤ì–´ê°”ë‹¤ê°€ ë‚˜ì˜¨ ê²½ìš°, ë‹¤ì‹œ ë¡œë”©ì„ í•˜ëŠ” ê³¼ì •ì—ì„œ SceneReadyë¥¼ ë³´ë‚´ê¸° ë•Œë¬¸ì—
 		int tick = _content->_tickScheduler->GetCurrentTick();
 		_proxy->S_GameStart(sessionId, true, tick);
 		if (player->character)
@@ -351,7 +351,7 @@ int PH_GameContent::C_ReqReloadBullet(FSessionId sessionId, int32_t clientTick)
 	}
 
 	int ammoCnt = character->Reload(clientTick);
-	// ÀÎº¥Åä¸®¿¡ ÃÑ¾ËÀÌ ¾øÀ½
+	// ì¸ë²¤í† ë¦¬ì— ì´ì•Œì´ ì—†ìŒ
 	if (ammoCnt == 0)
 	{
 		return PH_SUCCESS;

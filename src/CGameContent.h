@@ -74,7 +74,7 @@ public:
 	bool UnregisterPlayerInfo(int accountNo);
 	void ClearPlayerInfo();
 
-	// ÆĞÅ¶ ÇÔ¼ö
+	// íŒ¨í‚· í•¨ìˆ˜
 	void NotifyCharacterHit(int tick, int damage, CBullet* bullet, Character* character);
 	bool NotifyGameEndResults(bool winState);
 
@@ -97,7 +97,7 @@ public:
 	CGamePlayer* FindPlayer(FSessionId sessionId);
 
 private:
-	// °ÔÀÓ »óÅÂ ¾÷µ¥ÀÌÆ® ÇÔ¼ö
+	// ê²Œì„ ìƒíƒœ ì—…ë°ì´íŠ¸ í•¨ìˆ˜
 	void TickWaitingPlayers(int deltaTime);
 	void TickLoading(int deltaTime);
 	void TickWeaponSelect(int deltaTime);

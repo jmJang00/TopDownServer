@@ -53,7 +53,7 @@ struct RaycastHit
 class CollisionManager
 {
 public:
-    // °¡´ÉÇÑ ¼¿ »çÀÌÁî 1, 2, 4
+    // ê°€ëŠ¥í•œ ì…€ ì‚¬ì´ì¦ˆ 1, 2, 4
     static constexpr int CELL_SIZE = 4;
     static constexpr float HALF_CELL_SIZE = (float)CELL_SIZE / 2;
 
@@ -90,7 +90,7 @@ public:
 
     static ECollisionType GetCollisionType(CEntity* entity);
 
-    // ¿©±â¼­ targetRadius´Â °Ë»ö ¹üÀ§¸¦ ÀÇ¹ÌÇÔ
+    // ì—¬ê¸°ì„œ targetRadiusëŠ” ê²€ìƒ‰ ë²”ìœ„ë¥¼ ì˜ë¯¸í•¨
     bool CheckWallCollision(float x, float y, float radius, float targetRadius) const;
 
     CollisionObject* FindObjectCollision(CollisionObject* self, uint32_t targetType, float targetRadius);

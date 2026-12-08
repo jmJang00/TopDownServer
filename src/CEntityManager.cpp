@@ -112,7 +112,7 @@ void CEntityManager::Remove(EEntityType type, uint32_t id)
 
     CEntity* entity = it->second;
 
-    // Áßº¹ »èÁ¦ ¹æÁö
+    // ì¤‘ë³µ ì‚­ì œ ë°©ì§€
     if (entity->_pendingDestroy)
         return;
 
