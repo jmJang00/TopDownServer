@@ -1,43 +1,37 @@
-use mydb;
+-- PostgreSQL dummy game accounts, inclusive IDs 50000..60000 (10001 rows).
+-- Connect to mydb before running this file; no MySQL USE statement is needed.
+-- Existing matching accounts keep their level and exp when the script is rerun.
+BEGIN;
 
-select * from account;
+DO $$
+BEGIN
+    IF current_database() <> 'mydb' THEN
+        RAISE EXCEPTION 'Connect to mydb before running GameDBTest.sql';
+    END IF;
+END
+$$;
 
-select account_id, nickname, level, exp from account;
+INSERT INTO public.account (account_id, nickname, level, exp)
+SELECT id, 'Dummy_' || id, 1, 0
+FROM generate_series(50000, 60000) AS dummy(id)
+ON CONFLICT (account_id) DO NOTHING;
 
-insert into account (account_id, nickname, level, exp) values(60000, "Dummy_60000", 1, 0);
+-- Do not silently accept IDs already owned by accounts with other nicknames.
+-- A conflicting nickname at another ID also causes a unique violation above.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT FROM generate_series(50000, 60000) AS dummy(id)
+        LEFT JOIN public.account a ON a.account_id = dummy.id
+        WHERE a.nickname IS DISTINCT FROM 'Dummy_' || dummy.id
+    ) THEN
+        RAISE EXCEPTION 'Dummy account ID/nickname collision; seed transaction rolled back';
+    END IF;
+END
+$$;
 
-update account set level = 1, exp = 0 where account_id = 50002;
+COMMIT;
 
-delete from account where account_id = 0;
-
-use accountdb;
-
-SELECT * FROM account;
-
-INSERT INTO account (account_id, nickname, level, exp)
-WITH
-a AS
-(
-    SELECT 0 n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3
-    UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7
-    UNION ALL SELECT 8 UNION ALL SELECT 9
-),
-nums AS
-(
-    SELECT a.n + b.n * 10 + c.n * 100 + d.n * 1000 AS n
-    FROM a
-    CROSS JOIN a b
-    CROSS JOIN a c
-    CROSS JOIN a d
-)
-SELECT
-    50000 + n,
-    CONCAT('Dummy_', 50000 + n),
-    1,
-    0
-FROM nums
-WHERE n <= 10000;
-
-SELECT COUNT(*)
-FROM account
-WHERE account_id BETWEEN 50000 AND 60000;
+SELECT count(*) AS dummy_account_count, min(account_id) AS first_id, max(account_id) AS last_id
+FROM public.account
+WHERE account_id BETWEEN 50000 AND 60000 AND nickname = 'Dummy_' || account_id;

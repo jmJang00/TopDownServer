@@ -5,8 +5,8 @@
 void CheckAccountTaskSync::Execute(CDBConnector* conn)
 {
 	CResultSet set = conn->ReadQuery(
-		L"SELECT NickName "
-		L"FROM account WHERE AccountDbId = %d;", _player->accountNo);
+		L"SELECT \"NickName\" "
+		L"FROM public.\"Account\" WHERE \"AccountDbId\" = %d;", _player->accountNo);
 
 	if (conn->GetLastError() != EDBError::NONE)
 	{
