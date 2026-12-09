@@ -82,7 +82,7 @@ bool MemoryLeakDetector::DeleteAllocInfo(bool array, void* ptr)
 	{
 		for (i = 0; i < _AllocInfo.size(); i++)
 		{
-			// ¾î·¹ÀÌ Â¦ÀÌ ¸Â´ÂÁö¸¦ °Ë»ç
+			// ì–´ë ˆì´ ì§ì´ ë§žëŠ”ì§€ë¥¼ ê²€ì‚¬
 			if (_AllocInfo[i].ptr == (int*)ptr - 1)
 			{
 				break;
@@ -109,7 +109,7 @@ bool MemoryLeakDetector::DeleteAllocInfo(bool array, void* ptr)
 		//AllocInfo tmpInfo;
 		//tmpInfo.ptr = ptr;
 		//AddLog(tmpInfo, EMemoryLeakState::NOALLOC);
-		//µî·ÏµÇÁö ¾ÊÀº °ÍÀº °Ë»çÇÏÁö ¾Ê´Â´Ù
+		//ë“±ë¡ë˜ì§€ ì•Šì€ ê²ƒì€ ê²€ì‚¬í•˜ì§€ ì•ŠëŠ”ë‹¤
 		return false;
 	}
 

@@ -44,17 +44,17 @@ redis
 gameDB
 {
 	host = "127.0.0.1"
-	user = "root"
+	user = "postgres"
 	pw = "#PGyKA9XxUi6"
 	db = "mydb"
-	port = 3306
+	port = 5432
 }
 
 accountDB
 {
 	host = "127.0.0.1"
-	user = "root"
+	user = "postgres"
 	pw = "#PGyKA9XxUi6"
 	db = "accountdb"
-	port = 3306
+	port = 5432
 }

@@ -64,7 +64,7 @@ CSpawnManager::CSpawnManager(CGameContent* game)
 	data->manuallyUsable = false;
 	data->weight = 100;
 
-	// ¾ÆÁ÷ ¹Ì±¸Çö ¾ÆÀÌÅÛ
+	// ì•„ì§ ë¯¸êµ¬í˜„ ì•„ì´í…œ
 	data = &_itemTable[(int)EItemType::Grenade];
 	data->type = EItemType::Grenade;
 	data->capacity = 1;
@@ -73,10 +73,10 @@ CSpawnManager::CSpawnManager(CGameContent* game)
 	data->manuallyUsable = false;
 	data->weight = 0;
 
-	// 1ºĞ ÁÖ±â
+	// 1ë¶„ ì£¼ê¸°
 	_itemPutDelay = _game->GetTickScheduler()->TimeToTick(60.f);
 
-	// »óÀÚ ·£´ı ¾ÆÀÌÅÛ
+	// ìƒì ëœë¤ ì•„ì´í…œ
 	for (const auto& item : _itemTable)
 	{
 		const FItemData* data;
@@ -226,7 +226,7 @@ Character* CSpawnManager::SpawnPlayer(int tick,
 
 CItem* CSpawnManager::SpawnItem(int tick, EItemType type, Vector2 spawnPoint, int quantity)
 {
-	// TODO: [½ºÆù ¸Å´ÏÀú] ¾ÆÀÌÅÛ ½ºÆùÀ» ÇØÁà¾ß ÇÔ
+	// TODO: [ìŠ¤í° ë§¤ë‹ˆì €] ì•„ì´í…œ ìŠ¤í°ì„ í•´ì¤˜ì•¼ í•¨
 	const FItemData* data;
 	if (!GetItemData(type, &data))
 	{
@@ -286,7 +286,7 @@ CEntity* CSpawnManager::Spawn(int tick, CEntity* entity, Vector2 pos)
 
 void CSpawnManager::Despawn(int tick, CEntity* entity)
 {
-	// 2¹ø »èÁ¦ ¹æÁö
+	// 2ë²ˆ ì‚­ì œ ë°©ì§€
 	if (entity->_pendingDestroy)
 		return;
 

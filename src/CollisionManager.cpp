@@ -237,9 +237,9 @@ bool CollisionManager::Raycast(Vector2 start, Vector2 dir, float maxDistance,
     int32_t cellX = ToCell(start.x);
     int32_t cellY = ToCell(start.y);
 
-    // ÇöÀç ¼¿ °Ë»ç´Â °íÀÇÀûÀ¸·Î Á¦¿Ü
+    // í˜„ì¬ ì…€ ê²€ì‚¬ëŠ” ê³ ì˜ì ìœ¼ë¡œ ì œì™¸
 
-    // ±æÀÌ 1À» °¢ Ãà¸¶´Ù °¡´Âµ¥ ÇÊ¿äÇÑ dir
+    // ê¸¸ì´ 1ì„ ê° ì¶•ë§ˆë‹¤ ê°€ëŠ”ë° í•„ìš”í•œ dir
     float deltaDistX = (dir.x == 0.0f) ? 999999.0f : fabsf(CELL_SIZE / dir.x);
     float deltaDistY = (dir.y == 0.0f) ? 999999.0f : fabsf(CELL_SIZE / dir.y);
 

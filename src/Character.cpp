@@ -309,7 +309,7 @@ bool Character::ValidateInputTick(int& inputTick, int serverTick, bool correctTi
 
 	if (serverTick - 3 <= inputTick && serverTick >= inputTick)
 	{
-		// Æ½ º¸Á¤
+		// í‹± ë³´ì •
 		inputTick = serverTick + 1;
 	}
 
@@ -414,7 +414,7 @@ bool Character::AddHitscanHitInput(int currentTick, int clientTick, Character* t
 
 	_history->GetInput(clientTick, input);
 
-    // È÷Æ®½ºÄµÀÌ µé¾î¿Í ÀÖ¾î¾ß ÇÔ
+    // íˆíŠ¸ìŠ¤ìº”ì´ ë“¤ì–´ì™€ ìˆì–´ì•¼ í•¨
 	if (!(input.flags & CHARACTER_INPUT_HITSCAN) || (input.flags & CHARACTER_INPUT_HITSCAN_HIT))
     {
         return false;
@@ -422,7 +422,7 @@ bool Character::AddHitscanHitInput(int currentTick, int clientTick, Character* t
 
     input.flags |= CHARACTER_INPUT_HITSCAN_HIT;
 
-	// ·»´õ Æ½ º¸Á¤
+	// ë Œë” í‹± ë³´ì •
 	int correctedTick = currentTick - 2;
     bool collided = false;
     if (!IsBot())
@@ -796,7 +796,7 @@ void Character::TickMovement(float dt, CollisionManager* collision, bool simulat
     Vector2 dir = state.target - state.pos;
     float dist = Length(dir);
 
-    // ¸ñÇ¥ µµÂø
+    // ëª©í‘œ ë„ì°©
     if (dist < _stopThreshold && state.force.remainTick <= 0)
     {
         state.pos = state.target;
@@ -811,7 +811,7 @@ void Character::TickMovement(float dt, CollisionManager* collision, bool simulat
     }
 
     // ------------------------------------------------------------
-    // 1. ÀÏ¹İ ÀÌµ¿
+    // 1. ì¼ë°˜ ì´ë™
     // ------------------------------------------------------------
 
     float step = _moveSpeed * dt;
@@ -834,7 +834,7 @@ void Character::TickMovement(float dt, CollisionManager* collision, bool simulat
 
         bool blocked = false;
 
-        // ÀÌ¹Ì Ãæµ¹ °ËÁõÀ» Åë°úÇÑ ÀÎÇ²
+        // ì´ë¯¸ ì¶©ëŒ ê²€ì¦ì„ í†µê³¼í•œ ì¸í’‹
         if (!_brainActive)
         {
             blocked = collision->CheckWallCollision(
@@ -849,14 +849,14 @@ void Character::TickMovement(float dt, CollisionManager* collision, bool simulat
         }
         else
         {
-            // ÀÏ¹İ ÀÌµ¿ÀÌ º®¿¡ ¸·ÇûÀ¸¹Ç·Î ÀÌµ¿ ÀÇµµ Ãë¼Ò
+            // ì¼ë°˜ ì´ë™ì´ ë²½ì— ë§‰í˜”ìœ¼ë¯€ë¡œ ì´ë™ ì˜ë„ ì·¨ì†Œ
             state.target = state.pos;
             targetChanged = true;
         }
     }
 
     // ------------------------------------------------------------
-    // 2. Force ÀÌµ¿
+    // 2. Force ì´ë™
     // ------------------------------------------------------------
 
     if (state.force.remainTick > 0)
@@ -897,8 +897,8 @@ void Character::TickMovement(float dt, CollisionManager* collision, bool simulat
             }
             else
             {
-                // Force°¡ º®¿¡ ¸·Èù °æ¿ì
-                // ÇöÀç´Â Force¸¦ ±×´ë·Î ¼Ò¸ğ
+                // Forceê°€ ë²½ì— ë§‰íŒ ê²½ìš°
+                // í˜„ì¬ëŠ” Forceë¥¼ ê·¸ëŒ€ë¡œ ì†Œëª¨
             }
         }
 
@@ -912,7 +912,7 @@ void Character::TickMovement(float dt, CollisionManager* collision, bool simulat
     }
 
     // ------------------------------------------------------------
-    // 3. ½ÇÁ¦ ¼­¹ö Entity °»½Å
+    // 3. ì‹¤ì œ ì„œë²„ Entity ê°±ì‹ 
     // ------------------------------------------------------------
 
     if (!simulate)
@@ -965,8 +965,8 @@ void Character::AIAttackInput(int tick, Character* ch, float threshold)
     float delta = DeltaAngle(_state.currentAngle, angle);
     if (abs(delta) < threshold)
     {
-        // ai´Â ÀåÀü ÇÊ¿ä¾øÀÌ ÃÑ¾Ë ¹ß»ç
-        // ÀÚµ¿ ¸ğµå ÇÃ·¹ÀÌ¾î´Â ÀåÀüÀ» ÀÚµ¿À¸·Î ÇÔ
+        // aiëŠ” ì¥ì „ í•„ìš”ì—†ì´ ì´ì•Œ ë°œì‚¬
+        // ìë™ ëª¨ë“œ í”Œë ˆì´ì–´ëŠ” ì¥ì „ì„ ìë™ìœ¼ë¡œ í•¨
         if (IsBot())
         {
 			_remainingAmmo = 1;
@@ -979,7 +979,7 @@ void Character::AIAttackInput(int tick, Character* ch, float threshold)
             }
         }
 
-        // Áßº¹µÈ °Ë»çÁö¸¸ ÀÌÈÄÀÇ È÷Æ®½ºÄµ ray ºñ¿ëÀ» ÁÙÀÌ±â À§ÇØ¼­ ³ÖÀ½
+        // ì¤‘ë³µëœ ê²€ì‚¬ì§€ë§Œ ì´í›„ì˜ íˆíŠ¸ìŠ¤ìº” ray ë¹„ìš©ì„ ì¤„ì´ê¸° ìœ„í•´ì„œ ë„£ìŒ
         if (!CanFire(tick))
         {
             return;
@@ -991,8 +991,8 @@ void Character::AIAttackInput(int tick, Character* ch, float threshold)
         }
         else // WeaponType::Laser
         {
-            // º¿Àº ÇöÀç ½ÃÁ¡ ±âÁØÀ¸·Î °è»êÇÔ
-            // ·»´õÆ½À» Àû¿ëÇÏÁö ¾Ê´Â´Ù
+            // ë´‡ì€ í˜„ì¬ ì‹œì  ê¸°ì¤€ìœ¼ë¡œ ê³„ì‚°í•¨
+            // ë Œë”í‹±ì„ ì ìš©í•˜ì§€ ì•ŠëŠ”ë‹¤
 			Vector2 dir = DirectionFromDegree(_state.currentAngle);
 			Vector2 spawnPos = ComputeProjectileSpawnPos(_state.pos, dir);
 

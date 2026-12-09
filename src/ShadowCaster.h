@@ -1,22 +1,22 @@
 #pragma once
 #include <cstdint>
 
-// GridMap Å¬·¡½ºÀÇ Àü¹æ ¼±¾ğ (Çì´õ ÀÇÁ¸¼º ÃÖ¼ÒÈ­)
-// »ç¿ëÇÏ´Â ºÎºĞ¿¡¼­´Â ±×¸®µå ¸ÊÀ» Æ÷ÇÔÇØ¾ß ÇÔ
+// GridMap í´ë˜ìŠ¤ì˜ ì „ë°© ì„ ì–¸ (í—¤ë” ì˜ì¡´ì„± ìµœì†Œí™”)
+// ì‚¬ìš©í•˜ëŠ” ë¶€ë¶„ì—ì„œëŠ” ê·¸ë¦¬ë“œ ë§µì„ í¬í•¨í•´ì•¼ í•¨
 class GridMap;
 
 class ShadowCaster
 {
 public:
-	// GridMap °´Ã¼¿Í ½Ã¾ß ÁöÁ¤¿ë Äİ¹é(SetVisibleFunc(int, int))¸¸ ¹Ş´Â´Ù
+	// GridMap ê°ì²´ì™€ ì‹œì•¼ ì§€ì •ìš© ì½œë°±(SetVisibleFunc(int, int))ë§Œ ë°›ëŠ”ë‹¤
 	template <typename SetVisibleFunc>
 	void ComputeFOV(const GridMap& gridMap, int cx, int cy, int radius,
 		SetVisibleFunc setVisible)
 	{
-		// ÇÃ·¹ÀÌ¾î ÀÚ½ÅÀÇ À§Ä¡´Â Ç×»ó º¸ÀÓ
+		// í”Œë ˆì´ì–´ ìì‹ ì˜ ìœ„ì¹˜ëŠ” í•­ìƒ ë³´ì„
 		setVisible(cx, cy);
 
-		// 8¹æÇâ ÁÂÇ¥ º¯È¯ Çà·Ä
+		// 8ë°©í–¥ ì¢Œí‘œ ë³€í™˜ í–‰ë ¬
 		const int multipliers[8][4] = {
 			{ 1,  0,  0, -1}, { 0,  1, -1,  0}, { 0,  1,  1,  0}, { 1,  0,  0,  1},
 			{-1,  0,  0,  1}, { 0, -1,  1,  0}, { 0, -1, -1,  0}, {-1,  0,  0, -1}
@@ -53,7 +53,7 @@ private:
 				int mapX = cx + x * xx + y * xy;
 				int mapY = cy + x * yx + y * yy;
 
-				// ¿øÇü ½Ã¾ß Ã¼Å©
+				// ì›í˜• ì‹œì•¼ ì²´í¬
 				if (x * x + y * y <= radius * radius)
 				{
 					setVisible(mapX, mapY);

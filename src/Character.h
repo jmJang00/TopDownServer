@@ -82,7 +82,7 @@ public:
     bool AddHitscanInput(int currentTick, int tick, const Vector2& start, const Vector2& end);
     bool AddHitscanHitInput(int currentTick, int tick, Character* targetCharacter);
 
-    // ÄÁÅÙÃ÷ ÇÔ¼ö
+    // ì»¨í…ì¸  í•¨ìˆ˜
     int GetDamage();
     bool TakeDamage(int damage, CGamePlayer* player);
     int Reload(int tick);
@@ -117,7 +117,7 @@ public:
     Vector2 ComputeProjectileSpawnPos(const Vector2& currPos, const Vector2& dir) const;
 
 public:
-    // ½Ã½ºÅÛ ±â´É
+    // ì‹œìŠ¤í…œ ê¸°ëŠ¥
     void AddSpectator(CSpectator* spectator);
     void RemoveSpectator(CSpectator* spectator);
 
@@ -127,7 +127,7 @@ public:
     void DespawnToSector(int tick) override;
 
 public:
-    // Get ÇÔ¼ö
+    // Get í•¨ìˆ˜
     unsigned short GetWeapon() { return (unsigned short)_weapon; }
     unsigned short GetHP() { return _hp; }
     Vector2 GetPosition() override;
@@ -161,7 +161,7 @@ private:
     void TickShoot(int tick);
 
 public:
-    // AI Àü¿ë È£Ãâ ÇÔ¼ö
+    // AI ì „ìš© í˜¸ì¶œ í•¨ìˆ˜
     void AIMovementInput(int tick, Vector2 target);
     void AIAttackInput(int tick, Character* ch, float threshold);
 

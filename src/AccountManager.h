@@ -67,7 +67,7 @@ private:
 
 	static CFreeList<Player> _pool;
 
-	// ÇÏÆ®ºñÆ® ¿ëµµÀÓ
+	// í•˜íŠ¸ë¹„íŠ¸ ìš©ë„ì„
 	static std::array<player_session_map, AccountManager::SESSION_SHARD> _sessions;
 	static std::unique_ptr<std::array<CRWLock, SESSION_SHARD>> _sessionsLock;
 

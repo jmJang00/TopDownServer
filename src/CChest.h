@@ -90,7 +90,7 @@ public:
 
     void Clear();
 
-    // ÆÐÅ¶
+    // íŒ¨í‚·
     bool SendChestInfo(int tick, FSessionId session);
 
 private:

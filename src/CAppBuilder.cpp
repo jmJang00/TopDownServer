@@ -228,7 +228,7 @@ bool CAppBuilder::Control()
 		printf("Select print log level:");
 		printf("\n> ");
 		ch = _getch();
-		// 0ю╨ ╦П╢оем╦╣ а╓╨╦ г╔╫ц ©╘╨н╦╕ Ё╙е╦Ё╩╠Б ю╖гь ╩Г©К
+		// 0Л²─ К╙╗К▀┬М└╟К╖│ Л═∙КЁ╢ М▒°Л▀° Л≈╛К╤─К╔╪ К┌≤М┐─К┌╢Й╦╟ Л°└М∙╢ Л┌╛Л ╘
 		if (ch == '1')
 		{
 			printf("Set to 1\n");

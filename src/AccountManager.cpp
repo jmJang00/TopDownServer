@@ -90,21 +90,21 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 
 		Unlock(lockFlag, lock);
 
-		// °°Àº ¼¼¼ÇÀÌ º¸³½ Áßº¹ ·Î±×ÀÎ
+		// ê°™ì€ ì„¸ì…˜ì´ ë³´ë‚¸ ì¤‘ë³µ ë¡œê·¸ì¸
 		if (player == originPlayer)
 		{
 			return false;
 		}
 
-		// AddLoginPlayer¿Í RemoveLoginPlayer »çÀÌÀÇ µ¿½Ã¼ºÀ» ÇØ°á
-		// originPlayerÀÇ AddRef´Â ÀÓ½Ã º¸È£ ¸ñÀû¸¸ÀÌ ¾Æ´Ï¶ó
-		// player°¡ ¼ÒÀ¯ÇÏ´ø ¼¼¼ÇÀÇ ÂüÁ¶¸¦ originPlayer·Î ÀÌÀüÇÏ±â À§ÇÑ °ÍÀÌ´Ù.
-		// µû¶ó¼­ originPlayer¿¡ ´ëÇÑ Release´Â ¼öÇàÇÏÁö ¾Ê´Â´Ù.
+		// AddLoginPlayerì™€ RemoveLoginPlayer ì‚¬ì´ì˜ ë™ì‹œì„±ì„ í•´ê²°
+		// originPlayerì˜ AddRefëŠ” ìž„ì‹œ ë³´í˜¸ ëª©ì ë§Œì´ ì•„ë‹ˆë¼
+		// playerê°€ ì†Œìœ í•˜ë˜ ì„¸ì…˜ì˜ ì°¸ì¡°ë¥¼ originPlayerë¡œ ì´ì „í•˜ê¸° ìœ„í•œ ê²ƒì´ë‹¤.
+		// ë”°ë¼ì„œ originPlayerì— ëŒ€í•œ ReleaseëŠ” ìˆ˜í–‰í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		if (!originPlayer->AddRef())
 		{
 			SLOGA(AppLog::Content, L"Retry Login, accountNo:%d playerSessionID:%016llX", 
 				accountNo_, player->sessionId.total);
-			// ÀÌ¹Ì Á¦°ÅµÈ °æ¿ì·Î ¾îÄ«¿îÆ® ¸Ê¿¡¼­ Á¦°ÅµÇ¾î ÇØÁ¦µÈ °æ¿ì·Î ´Ù½Ã ½Ãµµ
+			// ì´ë¯¸ ì œê±°ëœ ê²½ìš°ë¡œ ì–´ì¹´ìš´íŠ¸ ë§µì—ì„œ ì œê±°ë˜ì–´ í•´ì œëœ ê²½ìš°ë¡œ ë‹¤ì‹œ ì‹œë„
 			return AddLoginPlayer(player, accountNo_);
 		}
 
@@ -115,28 +115,28 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 				accountNo_, originPlayer->accountNo);
 			originPlayer->ReconnectUnlock();
 			originPlayer->Release();
-			// ÇÃ·¹ÀÌ¾î°¡ ÀçÈ°¿ëµÈ °æ¿ì·Î ´Ù½Ã ½Ãµµ
+			// í”Œë ˆì´ì–´ê°€ ìž¬í™œìš©ëœ ê²½ìš°ë¡œ ë‹¤ì‹œ ì‹œë„
 			return AddLoginPlayer(player, accountNo_);
 		}
 
-		// ¼¼¼Ç ¾ÆÀÌµð¸¦ Ä¸ÃÄ
+		// ì„¸ì…˜ ì•„ì´ë””ë¥¼ ìº¡ì³
 		FSessionId pendingSessionId = originPlayer->pendingSessionId;
 		FSessionId originSessionId = originPlayer->sessionId;
 		FSessionId currentSessionId = player->sessionId;
 
-		// ¼¼¼ÇÀ» ¹«Á¶°Ç ¼³Á¤
+		// ì„¸ì…˜ì„ ë¬´ì¡°ê±´ ì„¤ì •
 		CSession* session = _server->GetSession(currentSessionId);
-		// ¹«Á¶°Ç ¼º°øÇØ¾ß ÇÔ, OnRelease¿¡¼­ È£ÃâÇÏ¸é ¾È µÊ
-		// OnAccept³ª OnRecv¿¡¼­´Â ¹«Á¶°Ç ¼ö¸íÀÌ º¸ÀåµÊ
-		// ÀÌÀü¿¡ GetSession¿¡ ÀÖ´ø invalid Ã¼Å© ±¸¹®À» Á¦°ÅÇÔ
-		// µð½ºÄ¿³ØÆ® µÇ¾îµµ ¾ÆÁ÷ ÇØÁ¦ µÇÁö ¾ÊÀº »óÅÂ¶ó¸é Á¢±Ù °¡´ÉÇÏµµ·Ï
-		// ÇöÀç ÇÃ·¹ÀÌ¾î ¸ÊÀ» Á¦°ÅÇØ¼­ ÀÌ¹Ì ³²¾ÆÀÖ´Â ÇÃ·¹ÀÌ¾î¿Í ¿¬°áµÇ±â Àü¿¡ ¶Ç ´Ù¸¥ ÆÐÅ¶À» ¹Þ´Â °É ¹æÁö
-		// ¼¼¼ÇÀÇ ÇÃ·¹ÀÌ¾î À¯Àú Æ÷ÀÎÅÍ´Â ±×´ë·Î ³²¾ÆÀÖÀ½ Áß°£¿¡ ¿¬°áÀÌ ²÷±ä´Ù¸é ÀÏ¹ÝÀûÀÎ 
-		// OnRelease °æ·Î¸¦ ÅëÇØ Á¤¸®
+		// ë¬´ì¡°ê±´ ì„±ê³µí•´ì•¼ í•¨, OnReleaseì—ì„œ í˜¸ì¶œí•˜ë©´ ì•ˆ ë¨
+		// OnAcceptë‚˜ OnRecvì—ì„œëŠ” ë¬´ì¡°ê±´ ìˆ˜ëª…ì´ ë³´ìž¥ë¨
+		// ì´ì „ì— GetSessionì— ìžˆë˜ invalid ì²´í¬ êµ¬ë¬¸ì„ ì œê±°í•¨
+		// ë””ìŠ¤ì»¤ë„¥íŠ¸ ë˜ì–´ë„ ì•„ì§ í•´ì œ ë˜ì§€ ì•Šì€ ìƒíƒœë¼ë©´ ì ‘ê·¼ ê°€ëŠ¥í•˜ë„ë¡
+		// í˜„ìž¬ í”Œë ˆì´ì–´ ë§µì„ ì œê±°í•´ì„œ ì´ë¯¸ ë‚¨ì•„ìžˆëŠ” í”Œë ˆì´ì–´ì™€ ì—°ê²°ë˜ê¸° ì „ì— ë˜ ë‹¤ë¥¸ íŒ¨í‚·ì„ ë°›ëŠ” ê±¸ ë°©ì§€
+		// ì„¸ì…˜ì˜ í”Œë ˆì´ì–´ ìœ ì € í¬ì¸í„°ëŠ” ê·¸ëŒ€ë¡œ ë‚¨ì•„ìžˆìŒ ì¤‘ê°„ì— ì—°ê²°ì´ ëŠê¸´ë‹¤ë©´ ì¼ë°˜ì ì¸ 
+		// OnRelease ê²½ë¡œë¥¼ í†µí•´ ì •ë¦¬
 		session->_userData = originPlayer;
 		_server->FreeSession(session);
 
-		// ¿øº» ÇÃ·¹ÀÌ¾î °´Ã¼ÀÇ ¼¼¼ÇÀÇ »ýÁ¸ ¿©ºÎ¸¦ È®ÀÎ
+		// ì›ë³¸ í”Œë ˆì´ì–´ ê°ì²´ì˜ ì„¸ì…˜ì˜ ìƒì¡´ ì—¬ë¶€ë¥¼ í™•ì¸
 		bool canRebind = true;
 		ENetworkState prev;
 		if (TRANSIT_STATE(originPlayer, netState, prev, PLAYER_CONNECTED, PLAYER_DISCONNECTED))
@@ -164,8 +164,8 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 
 		originPlayer->ReconnectUnlock();
 
-		// ÀÌÀü ·Î±×ÀÎ ´ë±â ¼¼¼ÇÀ» ²÷À½
-		// Ç×»ó ¸¶Áö¸·À¸·Î ·Î±×ÀÎ ÀÎÁõÀ» ¹ÞÀº ¼¼¼ÇÀÌ ½Â°è ±ÇÇÑÀ» °¡Áø´Ù
+		// ì´ì „ ë¡œê·¸ì¸ ëŒ€ê¸° ì„¸ì…˜ì„ ëŠìŒ
+		// í•­ìƒ ë§ˆì§€ë§‰ìœ¼ë¡œ ë¡œê·¸ì¸ ì¸ì¦ì„ ë°›ì€ ì„¸ì…˜ì´ ìŠ¹ê³„ ê¶Œí•œì„ ê°€ì§„ë‹¤
 		if (pendingSessionId != CSession::INVALID_SESSION_ID)
 		{
 			SLOGA(AppLog::Content, L"Disconnect By Another Relogin, accountNo:%d pendingSessionID:%016llX", 
@@ -173,9 +173,9 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 			_server->Disconnect(pendingSessionId);
 		}
 
-		// ÇöÀç ¼¼¼Ç id¸¦ ¹Ù²å±â ¶§¹®¿¡ ±âÁ¸ °´Ã¼¿¡ OnRelease°¡ È£ÃâµÇÁö ¾ÊÀ½
-		// µû¶ó¼­ ¿©±â¼­ ÇöÀç ÇÃ·¹ÀÌ¾î¸¦ release ÇØÁØ´Ù
-		// ¼¼¼Ç ¾ÆÀÌµð ¸Ê¿¡ Ãß°¡µÈ °Ç ÀÌ¹Ì Á¦°ÅµÊ
+		// í˜„ìž¬ ì„¸ì…˜ idë¥¼ ë°”ê¿¨ê¸° ë•Œë¬¸ì— ê¸°ì¡´ ê°ì²´ì— OnReleaseê°€ í˜¸ì¶œë˜ì§€ ì•ŠìŒ
+		// ë”°ë¼ì„œ ì—¬ê¸°ì„œ í˜„ìž¬ í”Œë ˆì´ì–´ë¥¼ release í•´ì¤€ë‹¤
+		// ì„¸ì…˜ ì•„ì´ë”” ë§µì— ì¶”ê°€ëœ ê±´ ì´ë¯¸ ì œê±°ë¨
 		if (TRANSIT_STATE(player, netState, prev, PLAYER_DISCONNECTED, PLAYER_CONNECTED))
 		{
 			player->Release();
@@ -187,11 +187,11 @@ bool AccountManager::AddLoginPlayer(Player* player, int accountNo_)
 
 		if (!canRebind)
 		{
-			// ¿øº» ¼¼¼ÇÀ» ²÷¾îÁØ´Ù
-			// ¿øº» ¼¼¼ÇÀÌ »ì¾ÆÀÖ±â ¶§¹®¿¡ ÀÌ¹Ì ¿øº» ¼¼¼ÇÀÌ Ä«¿îÆ® 1À» º¸À¯ÇÏ°í ÀÖ°í 
-			// Transfer ´Ü°è¿¡¼­ ÇØ´ç Ä«¿îÆ®¸¦ ±×´ë·Î À¯ÁöÇÏ±â ¶§¹®¿¡ ¸±¸®Áî¸¦ ÇØÁÙ ¼ö ÀÖ´Ù
-			// OnRelease¿¡¼­ id°¡ ´Ù¸£±â ¶§¹®¿¡ ³»°¡ Ä«¿îÆ®¸¦ ³»·ÁÁÙ ¼ö ¾øÀ½
-			// ±×·¡¼­ ¿©±â¼­ ³»·Á¾ß ÇÔ
+			// ì›ë³¸ ì„¸ì…˜ì„ ëŠì–´ì¤€ë‹¤
+			// ì›ë³¸ ì„¸ì…˜ì´ ì‚´ì•„ìžˆê¸° ë•Œë¬¸ì— ì´ë¯¸ ì›ë³¸ ì„¸ì…˜ì´ ì¹´ìš´íŠ¸ 1ì„ ë³´ìœ í•˜ê³  ìžˆê³  
+			// Transfer ë‹¨ê³„ì—ì„œ í•´ë‹¹ ì¹´ìš´íŠ¸ë¥¼ ê·¸ëŒ€ë¡œ ìœ ì§€í•˜ê¸° ë•Œë¬¸ì— ë¦´ë¦¬ì¦ˆë¥¼ í•´ì¤„ ìˆ˜ ìžˆë‹¤
+			// OnReleaseì—ì„œ idê°€ ë‹¤ë¥´ê¸° ë•Œë¬¸ì— ë‚´ê°€ ì¹´ìš´íŠ¸ë¥¼ ë‚´ë ¤ì¤„ ìˆ˜ ì—†ìŒ
+			// ê·¸ëž˜ì„œ ì—¬ê¸°ì„œ ë‚´ë ¤ì•¼ í•¨
 			originPlayer->Release();
 			SLOGA(AppLog::Content, L"Disconnect By Relogin, accountNo:%d originSessionID:%016llX sessionID:%016llX", 
 				accountNo_, originPlayer->sessionId.total, player->sessionId.total);
@@ -329,14 +329,14 @@ void AccountManager::TransferPlayer(Player* player, FSessionId sessionId)
 	player->ReconnectLock();
 	if (player->sessionId != sessionId)
 	{
-		// ÇÃ·¹ÀÌ¾î¿¡ Á¢±ÙÇÒ ¼ö ¾ø´Ù
+		// í”Œë ˆì´ì–´ì— ì ‘ê·¼í•  ìˆ˜ ì—†ë‹¤
 		player->ReconnectUnlock();
 		player->Release();
 		return;
 	}
 
-	// ³»°¡ ¼ÒÀ¯ÇÑ ÇÃ·¹ÀÌ¾î¶ó´Â°Ô È®Á¤µÊ
-	// ÂüÁ¶¿ë Ä«¿îÆ®¸¦ ´Ù½Ã ³»¸²
+	// ë‚´ê°€ ì†Œìœ í•œ í”Œë ˆì´ì–´ë¼ëŠ”ê²Œ í™•ì •ë¨
+	// ì°¸ì¡°ìš© ì¹´ìš´íŠ¸ë¥¼ ë‹¤ì‹œ ë‚´ë¦¼
 	player->Release();
 
 	if (!player->IsLoggedIn())
@@ -346,9 +346,9 @@ void AccountManager::TransferPlayer(Player* player, FSessionId sessionId)
 		{
 			DLOGA(AppLog::Content, L"Release Not Logined Player, sessionID:%016llX playerSessionID:%016llX",
 				sessionId.total, player->sessionId.total);
-			// ·Î±×ÀÎÀÌ ¾ø¾ú´Ù¸é ¾ÖÃÊ¿¡ ½Â°èµÉ ÀÌÀ¯°¡ ¾ø´Ù
+			// ë¡œê·¸ì¸ì´ ì—†ì—ˆë‹¤ë©´ ì• ì´ˆì— ìŠ¹ê³„ë  ì´ìœ ê°€ ì—†ë‹¤
 			player->ReconnectUnlock();
-			// ÇØÁ¦¿ë ¸±¸®Áî
+			// í•´ì œìš© ë¦´ë¦¬ì¦ˆ
 			player->Release();
 		}
 		else
@@ -369,7 +369,7 @@ void AccountManager::TransferPlayer(Player* player, FSessionId sessionId)
 			DLOGA(AppLog::Content, L"Release Logined Player, accountNo:%d sessionID:%016llX playerSessionID:%016llX",
 				player->accountNo, sessionId.total, player->sessionId.total);
 			player->ReconnectUnlock();
-			// ÇØÁ¦¿ë ¸±¸®Áî
+			// í•´ì œìš© ë¦´ë¦¬ì¦ˆ
 			player->Release();
 		}
 		else
@@ -390,7 +390,7 @@ void AccountManager::TransferPlayer(Player* player, FSessionId sessionId)
 				player->accountNo, sessionId.total, player->sessionId.total, pendingSessionId.total);
 			player->ReconnectUnlock();
 
-			// ÇØÁ¦¿ë ¸±¸®Áî
+			// í•´ì œìš© ë¦´ë¦¬ì¦ˆ
 			player->Release();
 		}
 		else

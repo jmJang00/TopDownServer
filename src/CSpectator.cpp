@@ -83,7 +83,7 @@ void CSpectator::ChangeTarget(Character* entity)
 {
 	_target = entity;
 	_target->AddSpectator(this);
-	// ½ºÆù ÈÄ·Î ½ÃÁ¡À» ´ÊÃã
+	// ìŠ¤í° í›„ë¡œ ì‹œì ì„ ëŠ¦ì¶¤
 	_game->GetProxy()->S_NtfSpectateUser(_player->GetSessionId(), _game->GetCurrentTick(), _target->_id);
 }
 

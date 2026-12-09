@@ -95,7 +95,7 @@ void CGameContent::TickWaitingPlayers(int deltaTime)
 {
 	_stateElapsedTime += deltaTime;
 
-	// ¾à°£ ±â´Ù·ÁÁÖ´Â ½Ã°£
+	// ì•½ê°„ ê¸°ë‹¤ë ¤ì£¼ëŠ” ì‹œê°„
 	if (_stateElapsedTime > 5000 || _playersBySessionId.size() == _playersByAccountNo.size())
 	{
 		_stateElapsedTime = 0;
@@ -286,7 +286,7 @@ void CGameContent::ReturnToLobby(CGamePlayer* gamePlayer)
 			_proxy->S_MatchFound(player->sessionId, false);
 		}
 
-		// conntected ÇÃ·¡±× ¶§¹®¿¡ GetSessionId°¡ Invalid°ªÀÌ ³ª¿Ã ¼ö ÀÖ¾î¼­ Á÷Á¢ Á¢±Ù
+		// conntected í”Œëž˜ê·¸ ë•Œë¬¸ì— GetSessionIdê°€ Invalidê°’ì´ ë‚˜ì˜¬ ìˆ˜ ìžˆì–´ì„œ ì§ì ‘ ì ‘ê·¼
 		_server->ContentMng()->MoveTo(player->sessionId, FContentHandle::NONE);
 	}
 	else
@@ -302,7 +302,7 @@ void CGameContent::QuitGame(CGamePlayer* gamePlayer)
 	EMatchState prev;
 	if (TRANSIT_STATE(player, matchState, prev, EMatchState::QUIT_GAME, EMatchState::IN_GAME))
 	{
-		// conntected ÇÃ·¡±× ¶§¹®¿¡ GetSessionId°¡ Invalid°ªÀÌ ³ª¿Ã ¼ö ÀÖ¾î¼­ Á÷Á¢ Á¢±Ù
+		// conntected í”Œëž˜ê·¸ ë•Œë¬¸ì— GetSessionIdê°€ Invalidê°’ì´ ë‚˜ì˜¬ ìˆ˜ ìžˆì–´ì„œ ì§ì ‘ ì ‘ê·¼
 		_server->ContentMng()->MoveTo(player->sessionId, FContentHandle::NONE);
 	}
 	else
@@ -435,7 +435,7 @@ void CGameContent::OnRegister()
 	CRASH(_collision->GetObjectsCount() != 0);
 	CRASH(_entity->GetSize() != 0);
 	CRASH(_playersBySessionId.size() != 0);
-	// ¿ÜºÎ¿¡¼­ ¼³Á¤ÇØÁÖ´Â Á¤º¸
+	// ì™¸ë¶€ì—ì„œ ì„¤ì •í•´ì£¼ëŠ” ì •ë³´
 	//CRASH(_playersByAccountNo.size() != 0);
 	DLOGA(AppLog::Content, L"Game Content Registered");
 }
@@ -445,7 +445,7 @@ void CGameContent::OnUnregister()
 	_sessionIdBuf.clear();
 	_playersBySessionId.clear();
 	_state = RoomState::None;
-	// ¿ÜºÎ¿¡¼­ ÇØÁ¦ÇØÁÖ´Â Á¤º¸
+	// ì™¸ë¶€ì—ì„œ í•´ì œí•´ì£¼ëŠ” ì •ë³´
 	// _playersByAccountNo.clear();
 	DLOGA(AppLog::Content, L"Game Content Unregistered");
 }
@@ -497,7 +497,7 @@ void CGameContent::OnEnter(FSessionId sessionId, void* userData)
 		gamePlayer = it->second;
 		if (_state == RoomState::Closing || _state == RoomState::Finished)
 		{
-			// ÀÌ°Ç ÀçÁ¢¼ÓÀÌ¹Ç·Î ´Ù½Ã ·Îºñ·Î µ¹·Áº¸³½´Ù
+			// ì´ê±´ ìž¬ì ‘ì†ì´ë¯€ë¡œ ë‹¤ì‹œ ë¡œë¹„ë¡œ ëŒë ¤ë³´ë‚¸ë‹¤
 			ReturnToLobby(gamePlayer);
 		}
 		else
@@ -515,8 +515,8 @@ void CGameContent::OnEnter(FSessionId sessionId, void* userData)
 			if (TRANSIT_STATE(player, matchState, prev, EMatchState::IN_GAME, 
 				EMatchState::REJOINING, EMatchState::REJOINING_MATCH_PENDING, EMatchState::IN_GAME))
 			{
-				// ¿¬°á ÇÃ·¡±× ¼³Á¤Àº Ready ÆÐÅ¶À» º¸³½ ÀÌÈÄ·Î ¹Ì·ç±â
-				// ±× Àü±îÁö´Â GetSessionId·Î º¸³»¸é ¾È µÊ
+				// ì—°ê²° í”Œëž˜ê·¸ ì„¤ì •ì€ Ready íŒ¨í‚·ì„ ë³´ë‚¸ ì´í›„ë¡œ ë¯¸ë£¨ê¸°
+				// ê·¸ ì „ê¹Œì§€ëŠ” GetSessionIdë¡œ ë³´ë‚´ë©´ ì•ˆ ë¨
 				//gamePlayer->connected = true;
 				_proxy->S_MatchFound(sessionId, true);
 				_playersBySessionId.insert({ sessionId, gamePlayer });
@@ -547,13 +547,13 @@ void CGameContent::OnLeave(FSessionId sessionId, void*& userData)
 			chest->LeaveChest(gamePlayer);
 		}
 
-		// ÆÐÅ¶ ÇÚµé·¯¿¡¼­ MoveTo°¡ È£ÃâµÇ¾î ·Îºñ·Î °¡´Â °æ¿ì
-		// ÀÌ¹Ì ÄÁÅÙÃ÷ ÇÃ·¡±×°¡ º¯°æµÇ¾î ÆÐÅ¶À» º¸³»µµ µÈ´Ù°í ¾Ë·ÁÁØ´Ù
+		// íŒ¨í‚· í•¸ë“¤ëŸ¬ì—ì„œ MoveToê°€ í˜¸ì¶œë˜ì–´ ë¡œë¹„ë¡œ ê°€ëŠ” ê²½ìš°
+		// ì´ë¯¸ ì»¨í…ì¸  í”Œëž˜ê·¸ê°€ ë³€ê²½ë˜ì–´ íŒ¨í‚·ì„ ë³´ë‚´ë„ ëœë‹¤ê³  ì•Œë ¤ì¤€ë‹¤
 		EMatchState prev;
 		if (TRANSIT_STATE(gamePlayer->player, matchState, prev, EMatchState::IN_LOBBY, EMatchState::QUIT_GAME))
 		{
-			// ÀÌ ÀÌÈÄ·Î ÇØ´ç °ÔÀÓ ÇÃ·¹ÀÌ¾î´Â »èÁ¦µÇ°í 
-			// ÇÃ·¹ÀÌ¾î°¡ ÀÌ ÄÁÅÙÃ÷¿¡ µ¹¾Æ¿Ã °¡´É¼ºµµ »ç¶óÁø´Ù
+			// ì´ ì´í›„ë¡œ í•´ë‹¹ ê²Œìž„ í”Œë ˆì´ì–´ëŠ” ì‚­ì œë˜ê³  
+			// í”Œë ˆì´ì–´ê°€ ì´ ì»¨í…ì¸ ì— ëŒì•„ì˜¬ ê°€ëŠ¥ì„±ë„ ì‚¬ë¼ì§„ë‹¤
 			gamePlayer->player->SetContent(FContentHandle::NONE);
 			_proxy->S_ReturnToLobby(gamePlayer->GetSessionId());
 			gamePlayer->removed = true;

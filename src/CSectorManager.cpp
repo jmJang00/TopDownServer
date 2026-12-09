@@ -182,7 +182,7 @@ void CSectorManager::GetOverlappingSector(Rect* rect, SectorAround* sectorAround
 
 bool CSectorManager::GetUpdateSectorAround(CEntity* entity, SectorAround* removeSector, SectorAround* addSector)
 {
-	// ÇöÀç ¼½ÅÍ ÁÂÇ¥¸¦ ±¸ÇÑ´Ù
+	// í˜„ì¬ ì„¹í„° ì¢Œí‘œë¥¼ êµ¬í•œë‹¤
 	int currSectorX = entity->_currSectorX;
 	int currSectorY = entity->_currSectorY;
 	int nextSectorX = entity->_nextSectorX;
@@ -193,7 +193,7 @@ bool CSectorManager::GetUpdateSectorAround(CEntity* entity, SectorAround* remove
 		return false;
 	}
 
-	// ÁÂÇ¥ÀÇ Â÷¸¦ ±¸ÇÑ´Ù
+	// ì¢Œí‘œì˜ ì°¨ë¥¼ êµ¬í•œë‹¤
 	int dx = nextSectorX - currSectorX;
 	int dy = nextSectorY - currSectorY;
 

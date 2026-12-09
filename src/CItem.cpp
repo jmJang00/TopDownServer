@@ -43,7 +43,7 @@ void CItem::Tick(int tick, float dt, CollisionManager* collision)
     CollisionObject* obj = collision->FindObjectCollision(&_collider, CollisionManager::OBJECT_PLAYER, 0.9f);
     if (obj != nullptr)
     {
-        // ÇÃ·¹ÀÌ¾î´Ï±î CGamPlayer°¡ ÀÖÀ½
+        // í”Œë ˆì´ì–´ë‹ˆê¹Œ CGamPlayerê°€ ìžˆìŒ
         Character* ch = (Character*)obj->owner;
         if (_data->isInventoryable)
         {

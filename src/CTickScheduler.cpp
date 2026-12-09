@@ -75,7 +75,7 @@ void CTickScheduler::UpdateEntity()
     {
         CEntity* entity = _entities[i];
 
-        // Remove ¿¹¾àµÈ °´Ã¼´Â Tick ¾È ÇÔ
+        // Remove ì˜ˆì•½ëœ ê°ì²´ëŠ” Tick ì•ˆ í•¨
         if (entity->_pendingDestroy)
             continue;
 
@@ -91,7 +91,7 @@ void CTickScheduler::UpdateSector()
     {
         CEntity* entity = _entities[i];
 
-        // Remove ¿¹¾àµÈ °´Ã¼´Â Tick ¾È ÇÔ
+        // Remove ì˜ˆì•½ëœ ê°ì²´ëŠ” Tick ì•ˆ í•¨
         if (entity->_pendingDestroy)
             continue;
 

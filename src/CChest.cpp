@@ -23,7 +23,7 @@ CChest::~CChest()
 
 void CChest::Setup(CGameContent* game, bool inventory)
 {
-	// ÀÎº¥Åä¸®´Â ½ºÆùµÇÁö ¾ÊÀ½
+	// ì¸ë²¤í† ë¦¬ëŠ” ìŠ¤í°ë˜ì§€ ì•ŠìŒ
 	_game = game;
 	_inventory = inventory;
 }
@@ -441,7 +441,7 @@ void CChest::Tick(int tick, float dt, CollisionManager* collision)
 			SendChestInfo(tick, player->GetSessionId());
 		}
 
-		// ÀÎº¥Åä¸®ÀÇ °æ¿ì¿¡´Â ÇÑ ¹ø¸¸ º¸³»°í LeaveÇÑ´Ù
+		// ì¸ë²¤í† ë¦¬ì˜ ê²½ìš°ì—ëŠ” í•œ ë²ˆë§Œ ë³´ë‚´ê³  Leaveí•œë‹¤
 		if (_inventory)
 		{
 			for (auto it : _players)

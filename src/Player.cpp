@@ -109,12 +109,12 @@ void Player::AddExp(int exp)
 
 bool Player::LoadData()
 {
-	// Á¸ÀçÇÏ´ÂÁö È®ÀÎ°â µ¥ÀÌÅÍ ÀÐ¾î¿À±â
+	// ì¡´ìž¬í•˜ëŠ”ì§€ í™•ì¸ê²¸ ë°ì´í„° ì½ì–´ì˜¤ê¸°
 	GetAccountTaskSync getAccount(this);
 	_server->GameDB()->PushTaskSync(0, &getAccount);
 	if (getAccount._result == EDBResult::EMPTY)
 	{
-		// ´Ð³×ÀÓ ¾ò¾î¿À±â
+		// ë‹‰ë„¤ìž„ ì–»ì–´ì˜¤ê¸°
 		CheckAccountTaskSync checkAccount(this);
 		_server->AccountDB()->Enable();
 		_server->AccountDB()->PushTaskSync(&checkAccount);
@@ -123,12 +123,12 @@ bool Player::LoadData()
 			return false;
 		}
 
-		// ¾îÄ«¿îÆ® »ý¼º
+		// ì–´ì¹´ìš´íŠ¸ ìƒì„±
 		CreateAccountTaskSync createAccount(this);
 		_server->GameDB()->PushTaskSync(0, &createAccount);
 		if (createAccount._result != EDBResult::SUCCESS)
 		{
-			// ´Ù½Ã ÀÐ¾î¿À±â
+			// ë‹¤ì‹œ ì½ì–´ì˜¤ê¸°
 			GetAccountTaskSync regetAccount(this);
 			_server->GameDB()->PushTaskSync(0, &regetAccount);
 			if (regetAccount._result != EDBResult::SUCCESS)
