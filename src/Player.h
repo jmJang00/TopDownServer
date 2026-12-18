@@ -80,7 +80,7 @@ public:
 
 	int GetLevel();
 
-	void AddExp(int exp);
+	void AddExp(int gainedExp);
 
 	bool LoadData();
 

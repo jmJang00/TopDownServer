@@ -100,9 +100,9 @@ int Player::GetLevel()
 	return level;
 }
 
-void Player::AddExp(int exp)
+void Player::AddExp(int gainedExp)
 {
-	exp += exp;
+	exp += gainedExp;
 	level = exp / 500;
 	_server->GameDB()->PushTask(0, IDBTask::CreateTask<ModifyExpAndLevelTask>(this, exp, level));
 }
