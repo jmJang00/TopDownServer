@@ -43,27 +43,24 @@ void CTickScheduler::Tick()
 
 	while (_pq.size() > 0)
 	{
-		const TickCommand& command = _pq.top();
+		// 실행 중에 새 명령이 예약되면 큐가 바뀌므로 복사해 두고 먼저 뺀다
+		const TickCommand command = _pq.top();
 
 		if (_canceled.find(command.eventId) != _canceled.end())
 		{
-			FLambdaTask::ReleaseTask(command.task);
 			_pq.pop();
+			FLambdaTask::ReleaseTask(command.task);
 			continue;
 		}
 
-		if (command.tick <= _currentTick)
-		{
-			command.task->Invoke();
-
-			FLambdaTask::ReleaseTask(command.task);
-
-			_pq.pop();
-		}
-		else
+		if (command.tick > _currentTick)
 		{
 			break;
 		}
+
+		_pq.pop();
+		command.task->Invoke();
+		FLambdaTask::ReleaseTask(command.task);
 	}
 }
 

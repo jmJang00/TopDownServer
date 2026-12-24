@@ -239,7 +239,7 @@ bool CollisionManager::Raycast(Vector2 start, Vector2 dir, float maxDistance,
 
     // 현재 셀 검사는 고의적으로 제외
 
-    // 길이 1을 각 축마다 가는데 필요한 dir
+    // 각 축으로 셀 하나를 지나는 데 필요한 거리
     float deltaDistX = (dir.x == 0.0f) ? 999999.0f : fabsf(CELL_SIZE / dir.x);
     float deltaDistY = (dir.y == 0.0f) ? 999999.0f : fabsf(CELL_SIZE / dir.y);
 
@@ -255,29 +255,35 @@ bool CollisionManager::Raycast(Vector2 start, Vector2 dir, float maxDistance,
     if (dir.x < 0) 
     { 
         stepX = -1; 
-        sideDistX = (start.x - mapX) * deltaDistX; 
+        sideDistX = (start.x - mapX) / CELL_SIZE * deltaDistX; 
     }
     else 
     { 
         stepX = 1; 
-        sideDistX = ((mapX + CELL_SIZE) - start.x) * deltaDistX; 
+        sideDistX = (dir.x == 0.0f) ? deltaDistX : ((mapX + CELL_SIZE) - start.x) / CELL_SIZE * deltaDistX; 
     }
 
 	if (dir.y < 0)
 	{
 		stepY = -1; 
-        sideDistY = (start.y - mapY) * deltaDistY;
+        sideDistY = (start.y - mapY) / CELL_SIZE * deltaDistY;
 	}
 	else 
     { 
         stepY = 1; 
-        sideDistY = ((mapY + CELL_SIZE) - start.y) * deltaDistY; 
+        sideDistY = (dir.y == 0.0f) ? deltaDistY : ((mapY + CELL_SIZE) - start.y) / CELL_SIZE * deltaDistY; 
     }
 
     float traveled = 0.0f;
 
     while (traveled <= maxDistance)
     {
+        // 지금까지 찾은 표적보다 멀리 왔으면 그 앞에 벽도 더 가까운 표적도 없다
+        if (outHit.hit && outHit.distance <= traveled)
+        {
+            return true;
+        }
+
         if (CheckRaycastCellCollision(cellX, cellY, traveled, 
             maxDistance, start, dir, targetType, targetRadius, outHit))
         {
@@ -298,15 +304,15 @@ bool CollisionManager::Raycast(Vector2 start, Vector2 dir, float maxDistance,
 		}
 		else
 		{
+			traveled = sideDistX;
 			sideDistY += deltaDistY;
 			sideDistX += deltaDistX;
 			cellY += stepY;
 			cellX += stepX;
-			traveled = sideDistX;
 		}
     }
 
-	return false;
+	return outHit.hit;
 }
 
 bool CollisionManager::CheckRaycastCellCollision(
@@ -380,7 +386,8 @@ bool CollisionManager::CheckRaycastCellCollision(
                     break;
                 }
 
-                if (collided)
+                // 옆 셀의 표적도 검사하므로 바로 확정하지 않고 가장 가까운 것만 남긴다
+                if (collided && (!outHit.hit || hitDistance < outHit.distance))
                 {
                     outHit.hit = true;
                     outHit.object = obj;
@@ -390,8 +397,6 @@ bool CollisionManager::CheckRaycastCellCollision(
 
                     outHit.position.x = start.x + dir.x * hitDistance;
                     outHit.position.y = start.y + dir.y * hitDistance;
-
-                    return true;
                 }
             }
         }

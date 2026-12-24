@@ -138,6 +138,8 @@ void CGameContent::TickLoading(int deltaTime)
 		return;
 	}
 
+	// 로딩에 쓴 시간이 무기 선택 시간에서 빠지지 않게 다시 센다
+	_stateElapsedTime = 0;
 	_state = RoomState::WeaponSelect;
 }
 

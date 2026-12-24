@@ -194,7 +194,7 @@ void Character::SpawnTo(int tick, CGamePlayer* player)
 		_proxy->S_NtfCreateOtherCharacter(target, tick, _id, _hp, (unsigned short)_weapon, GetAccountId(), IsBot());
     }
 
-	_proxy->S_MoveState(target, tick, _id, _state.pos, _state.pos);
+	_proxy->S_MoveState(target, tick, _id, _state.pos, _state.target);
 	_proxy->S_RotateState(target, tick, _id, _state.currentAngle, _state.targetAngle);
 
 	const CharacterInput* inputs;
@@ -250,12 +250,14 @@ void Character::SpawnToSector(int tick)
 
 		if (input.flags & Character::CHARACTER_INPUT_MOVE)
 		{
+            moveStart.acceptTick = inputTick;
             moveStart.target = input.moveTarget;
             _sector->SendPacket(moveStart);
 		}
 
 		if (input.flags & Character::CHARACTER_INPUT_ROTATE)
 		{
+            rotateStart.acceptTick = inputTick;
             rotateStart.targetAngle = input.targetAngle;
             _sector->SendPacket(rotateStart);
 		}
@@ -698,7 +700,8 @@ void Character::OnKill(int tick, CGamePlayer* player)
 
     if (_player != nullptr)
     {
-		_player->rank = _entity->GetEntityCount(EEntityType::Player) - 1;
+		// 위의 Despawn에서 자신은 이미 빠졌으므로 남은 생존자 수가 곧 0부터 세는 순위다
+		_player->rank = _entity->GetEntityCount(EEntityType::Player);
     }
 }
 

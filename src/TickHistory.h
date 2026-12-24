@@ -32,7 +32,7 @@ public:
 
         Slot& slot = _slots[Mask(inputTick)];
 
-        slot.tick = inputTick;
+        ResetIfReused(slot, inputTick);
 
         slot.hasInput = true;
 
@@ -68,7 +68,7 @@ public:
     {
         Slot& slot = _slots[Mask(tick)];
 
-        slot.tick = tick;
+        ResetIfReused(slot, tick);
 
         slot.hasState = true;
 
@@ -153,6 +153,17 @@ private:
     inline int Mask(int tick) const
     {
         return tick & (BUFFER_SIZE - 1);
+    }
+
+    // 다른 틱이 쓰던 칸이면 예전 입력과 상태를 지운다
+    inline void ResetIfReused(Slot& slot, int tick)
+    {
+        if (slot.tick == tick)
+            return;
+
+        slot.tick = tick;
+        slot.hasInput = false;
+        slot.hasState = false;
     }
 
 private:

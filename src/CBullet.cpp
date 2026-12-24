@@ -70,7 +70,8 @@ void CBullet::Initialize(float speed, int damage, float range, Character* charac
 	bool collided = _game->GetCollisionMng()->Raycast(
         _startPos, _direction, length, CollisionManager::NONE, BULLET_RADIUS, hit);
 
-	if (hit.distance < length)
+	// 충돌이 없으면 hit의 거리와 위치는 채워지지 않는다
+	if (collided)
 	{
 		targetPos = hit.position;
 	}

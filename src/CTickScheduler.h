@@ -16,9 +16,13 @@ struct TickCommand
     int tick;
     FLambdaTask* task;
 
-    bool operator<(const TickCommand& other) const
+    // 이른 틱이 먼저, 같은 틱이면 먼저 예약한 명령이 먼저 실행된다
+    bool operator>(const TickCommand& other) const
     {
-        return tick < other.tick;
+        if (tick != other.tick)
+            return tick > other.tick;
+
+        return eventId > other.eventId;
     }
 };
 
@@ -107,6 +111,6 @@ private:
 	CSectorManager* _sector;
 
     std::vector<CEntity*> _entities;
-    std::priority_queue<TickCommand, std::vector<TickCommand>, std::less<TickCommand>> _pq;
+    std::priority_queue<TickCommand, std::vector<TickCommand>, std::greater<TickCommand>> _pq;
     std::unordered_set<int> _canceled;
 };
