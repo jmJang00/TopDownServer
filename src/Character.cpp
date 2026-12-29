@@ -956,14 +956,25 @@ void Character::AIMovementInput(int tick, Vector2 target)
 	Vector2 dir = target - _state.pos;
 	AddMoveInput(tick, tick, target);
     float targetAngle = DegreeFromDirection(dir);
-	AddRotateInput(tick, tick, targetAngle);
+	AIRotateInput(tick, targetAngle);
+}
+
+// AI는 5틱마다 겨누므로 같은 각도를 되풀이해 알리지 않게 한다.
+void Character::AIRotateInput(int tick, float angle)
+{
+    if (fabsf(DeltaAngle(_state.targetAngle, angle)) < AI_ROTATE_MIN_ANGLE)
+    {
+        return;
+    }
+
+    AddRotateInput(tick, tick, angle);
 }
 
 void Character::AIAttackInput(int tick, Character* ch, float threshold)
 {
     Vector2 dir = ch->_state.pos - _state.pos;
     float angle = DegreeFromDirection(dir);
-    AddRotateInput(tick, tick, angle);
+    AIRotateInput(tick, angle);
 
     float delta = DeltaAngle(_state.currentAngle, angle);
     if (abs(delta) < threshold)

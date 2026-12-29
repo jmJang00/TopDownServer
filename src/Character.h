@@ -64,6 +64,10 @@ public:
 
     static constexpr int HISTORY_SIZE = 64;
 
+    // AI가 새로 겨눌 각도가 이미 도는 목표 각도와 이보다 적게 차이 나면 회전 입력을 넣지 않는다(도).
+    // 공격 거리 20에서 1도는 약 0.35라 피격 반경보다 작다.
+    static constexpr float AI_ROTATE_MIN_ANGLE = 1.f;
+
 public:
 
     Character();
@@ -163,6 +167,7 @@ private:
 public:
     // AI 전용 호출 함수
     void AIMovementInput(int tick, Vector2 target);
+    void AIRotateInput(int tick, float angle);
     void AIAttackInput(int tick, Character* ch, float threshold);
 
 private:
